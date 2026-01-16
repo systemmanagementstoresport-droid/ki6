@@ -1,0 +1,17 @@
+package com.poly.Helper;
+
+public class MailHelper {
+	public String[] parseStringEmailToArray(String emailString) {
+		String[] arrEmail = null;
+		if (emailString.length() > 0) {
+			emailString = removeSpace(emailString);
+			arrEmail = emailString.split(",");
+		}
+		return arrEmail;
+	}
+
+	private String removeSpace(String string) {
+		return string.replaceAll("", "");
+	}
+	public File convertMultipartFileToFile
+}

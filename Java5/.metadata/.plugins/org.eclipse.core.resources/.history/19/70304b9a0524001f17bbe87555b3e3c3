@@ -1,0 +1,7 @@
+package com.poly.Helper;
+
+public class MailHelper {
+public String[] parseStringEmailToArray(String emailString) {
+	String[] arrMail=null;
+}
+}

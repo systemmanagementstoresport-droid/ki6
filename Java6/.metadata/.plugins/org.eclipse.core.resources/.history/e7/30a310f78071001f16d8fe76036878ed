@@ -1,0 +1,52 @@
+package com.masv_internship.controller;
+
+import com.masv_internship.model.Developer;
+import com.masv_internship.repository.DeveloperRepository;
+import com.masv_internship.repository.PositionRepository;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+
+@Controller
+@RequestMapping("/developers")
+public class DeveloperController {
+
+    @Autowired
+    private DeveloperRepository developerRepository;
+
+    @Autowired
+    private PositionRepository positionRepository;
+
+    @GetMapping
+    public String listDevelopers(Model model) {
+        model.addAttribute("developers", developerRepository.findAll());
+        return "developers";
+    }
+
+    @GetMapping("/create")
+    public String createDeveloperForm(Model model) {
+        model.addAttribute("developer", new Developer());
+        model.addAttribute("positions", positionRepository.findAll());
+        return "createDeveloper";
+    }
+
+    @PostMapping("/create")
+    public String createDeveloper(@ModelAttribute Developer developer) {
+        developerRepository.save(developer);
+        return "redirect:/developers";
+    }
+
+    @GetMapping("/delete/{id}")
+    public String deleteDeveloper(@PathVariable Integer id) {
+        developerRepository.deleteById(id);
+        return "redirect:/developers";
+    }
+
+    @GetMapping("/search")
+    public String searchDevelopers(@RequestParam String name, @RequestParam Integer minSalary, @RequestParam Integer maxSalary, Model model) {
+        // Add search logic here
+        // For simplicity, assuming you have custom query in repository or use criteria API
+        return "searchResults";
+    }
+}

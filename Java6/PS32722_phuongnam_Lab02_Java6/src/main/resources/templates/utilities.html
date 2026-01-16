@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<h3>UTILITY OBJECT</h3>
+<b>TỔNG HỢP</b>
+<ul>
+<li>Today: <i th:text="${#dates.format(now,'EEE,dd-MM-yyyy')}"></i></li>
+<li>Number of students: <i th:text="${#lists.size(dssv)}"></i></li><!-- sdung doi tuong tien ich #list -->
+</ul>
+<b>DANH SÁCH</b>
+<ul th:each="sv:${dssv}" th:object="${sv}">
+<li>
+Name : <b th:text="*{#strings.capitalizeWords(name)}"></b><!--capitalizeWords: dinh dang chuoi  -->
+</li>
+<li>
+Marks : <b th:text="*{#numbers.formatDecimal(marks,0,'COMMA',2,'POINT')}"></b><!-- marks,0,: so nguyen, phan 2 so le cach nhau dau phay =Coman, phan thap phan cach nhau dau cham=Point-->
+</li>
+<li>
+Number of subjects : <b th:text="*{#arrays.length(subjects)}"></b>
+
+</li>
+</ul>
+</body>
+</html>

@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Product List - Admin</title>
+
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+			min-height: 100vh;
+			padding: 20px;
+		}
+
+		.container-wrapper {
+			max-width: 1400px;
+			margin: 0 auto;
+		}
+
+		/* Header Section */
+		.page-header {
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			margin-bottom: 30px;
+			background: white;
+			padding: 25px;
+			border-radius: 10px;
+			box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+		}
+
+		.page-header h1 {
+			margin: 0;
+			color: #2c3e50;
+			font-size: 28px;
+			font-weight: 600;
+			display: flex;
+			align-items: center;
+			gap: 12px;
+		}
+
+		.page-header i {
+			color: #3498db;
+			font-size: 32px;
+		}
+
+		.header-actions {
+			display: flex;
+			gap: 10px;
+		}
+
+		.btn-add {
+			background: linear-gradient(135deg, #27ae60, #229954);
+			color: white;
+			padding: 10px 20px;
+			border-radius: 6px;
+			border: none;
+			cursor: pointer;
+			font-weight: 500;
+			transition: all 0.3s ease;
+			display: flex;
+			align-items: center;
+			gap: 8px;
+		}
+
+		.btn-add:hover {
+			background: linear-gradient(135deg, #229954, #1e8449);
+			transform: translateY(-2px);
+			box-shadow: 0 5px 15px rgba(39, 174, 96, 0.3);
+			color: white;
+			text-decoration: none;
+		}
+
+		/* Table Container */
+		.table-card {
+			background: white;
+			border-radius: 10px;
+			box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+			overflow: hidden;
+		}
+
+		.table-header {
+			padding: 20px 25px;
+			background: linear-gradient(135deg, #34495e, #2c3e50);
+			color: white;
+			font-size: 18px;
+			font-weight: 600;
+			display: flex;
+			align-items: center;
+			gap: 12px;
+		}
+
+		.table-header i {
+			font-size: 22px;
+		}
+
+		/* Table Styling */
+		.product-table {
+			width: 100%;
+			border-collapse: collapse;
+			margin-bottom: 0;
+		}
+
+		.product-table thead {
+			background: linear-gradient(135deg, #3498db, #2980b9);
+			color: white;
+		}
+
+		.product-table th {
+			padding: 16px;
+			font-weight: 600;
+			font-size: 14px;
+			text-align: left;
+			border: none;
+			text-transform: uppercase;
+			letter-spacing: 0.5px;
+		}
+
+		.product-table tbody tr {
+			border-bottom: 1px solid #ecf0f1;
+			transition: all 0.3s ease;
+		}
+
+		.product-table tbody tr:hover {
+			background: rgba(52, 152, 219, 0.05);
+		}
+
+		.product-table tbody tr:last-child {
+			border-bottom: none;
+		}
+
+		.product-table td {
+			padding: 16px;
+			color: #2c3e50;
+			font-size: 14px;
+			vertical-align: middle;
+		}
+
+		/* Product Image */
+		.product-image {
+			width: 65px;
+			height: 65px;
+			object-fit: cover;
+			border-radius: 6px;
+			border: 2px solid #ecf0f1;
+			transition: transform 0.3s ease;
+		}
+
+		.product-table tbody tr:hover .product-image {
+			transform: scale(1.05);
+		}
+
+		/* Product Name */
+		.product-name {
+			font-weight: 500;
+			color: #2c3e50;
+		}
+
+		/* Price */
+		.price-badge {
+			background: linear-gradient(135deg, #f39c12, #e67e22);
+			color: white;
+			padding: 6px 12px;
+			border-radius: 20px;
+			font-weight: 600;
+			font-size: 13px;
+			display: inline-block;
+		}
+
+		/* Category Badge */
+		.category-badge {
+			background: linear-gradient(135deg, #9b59b6, #8e44ad);
+			color: white;
+			padding: 6px 12px;
+			border-radius: 20px;
+			font-size: 12px;
+			display: inline-block;
+		}
+
+		/* Status Badge */
+		.status-badge {
+			padding: 6px 12px;
+			border-radius: 20px;
+			font-weight: 600;
+			font-size: 12px;
+			display: inline-block;
+			text-transform: uppercase;
+		}
+
+		.status-badge.available {
+			background: linear-gradient(135deg, #2ecc71, #27ae60);
+			color: white;
+		}
+
+		.status-badge.unavailable {
+			background: linear-gradient(135deg, #e74c3c, #c0392b);
+			color: white;
+		}
+
+		/* Action Buttons */
+		.action-buttons {
+			display: flex;
+			gap: 8px;
+		}
+
+		.btn-edit, .btn-delete {
+			width: 36px;
+			height: 36px;
+			border-radius: 6px;
+			border: none;
+			cursor: pointer;
+			font-size: 14px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			transition: all 0.3s ease;
+			color: white;
+		}
+
+		.btn-edit {
+			background: linear-gradient(135deg, #3498db, #2980b9);
+		}
+
+		.btn-edit:hover {
+			background: linear-gradient(135deg, #2980b9, #1f618d);
+			transform: translateY(-2px);
+			box-shadow: 0 4px 10px rgba(41, 128, 185, 0.3);
+		}
+
+		.btn-delete {
+			background: linear-gradient(135deg, #e74c3c, #c0392b);
+		}
+
+		.btn-delete:hover {
+			background: linear-gradient(135deg, #c0392b, #a93226);
+			transform: translateY(-2px);
+			box-shadow: 0 4px 10px rgba(231, 76, 60, 0.3);
+		}
+
+		/* Footer with Pagination */
+		.table-footer {
+			padding: 20px 25px;
+			background: #f8f9fa;
+			border-top: 1px solid #ecf0f1;
+			display: flex;
+			justify-content: center;
+			align-items: center;
+			gap: 8px;
+			flex-wrap: wrap;
+		}
+
+		.pagination-btn {
+			padding: 8px 12px;
+			border: none;
+			border-radius: 6px;
+			cursor: pointer;
+			font-weight: 500;
+			transition: all 0.3s ease;
+			font-size: 13px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			gap: 6px;
+		}
+
+		.pagination-btn.nav {
+			width: 36px;
+			height: 36px;
+			background: linear-gradient(135deg, #3498db, #2980b9);
+			color: white;
+		}
+
+		.pagination-btn.nav:hover:not(:disabled) {
+			background: linear-gradient(135deg, #2980b9, #1f618d);
+			transform: translateY(-2px);
+			box-shadow: 0 4px 10px rgba(41, 128, 185, 0.3);
+		}
+
+		.pagination-btn.nav:disabled {
+			opacity: 0.5;
+			cursor: not-allowed;
+		}
+
+		.pagination-info {
+			background: linear-gradient(135deg, #27ae60, #229954);
+			color: white;
+			padding: 8px 16px;
+			border-radius: 6px;
+			font-weight: 600;
+			font-size: 13px;
+			min-width: 120px;
+			text-align: center;
+		}
+
+		/* Empty State */
+		.empty-state {
+			text-align: center;
+			padding: 60px 20px;
+			color: #95a5a6;
+		}
+
+		.empty-state i {
+			font-size: 64px;
+			color: #bdc3c7;
+			margin-bottom: 20px;
+		}
+
+		.empty-state h3 {
+			color: #7f8c8d;
+			margin-bottom: 10px;
+		}
+
+		/* Responsive */
+		@media (max-width: 768px) {
+			.page-header {
+				flex-direction: column;
+				gap: 15px;
+				text-align: center;
+			}
+
+			.table-responsive-mobile {
+				overflow-x: auto;
+			}
+
+			.product-table {
+				font-size: 12px;
+			}
+
+			.product-table th,
+			.product-table td {
+				padding: 10px;
+			}
+
+			.action-buttons {
+				flex-direction: column;
+			}
+
+			.btn-edit, .btn-delete {
+				width: 100%;
+			}
+		}
+
+		/* Loading State */
+		.loading {
+			text-align: center;
+			padding: 40px;
+			color: #7f8c8d;
+		}
+
+		.loading-spinner {
+			display: inline-block;
+			width: 40px;
+			height: 40px;
+			border: 4px solid #ecf0f1;
+			border-top-color: #3498db;
+			border-radius: 50%;
+			animation: spin 1s linear infinite;
+		}
+
+		@keyframes spin {
+			to { transform: rotate(360deg); }
+		}
+	</style>
+</head>
+<body>
+	<div class="container-wrapper">
+		<!-- Page Header -->
+		<div class="page-header" ng-if="items">
+			<h1>
+				<i class="fas fa-cubes"></i>
+				Danh sách sản phẩm
+			</h1>
+			<div class="header-actions">
+				<button class="btn-add" ng-click="addNew()">
+					<i class="fas fa-plus"></i>
+					Thêm sản phẩm
+				</button>
+			</div>
+		</div>
+
+		<!-- Products Table -->
+		<div class="table-card" ng-if="items && items.length > 0">
+			<div class="table-header">
+				<i class="fas fa-list"></i>
+				Sản phẩm
+			</div>
+
+			<div class="table-responsive-mobile">
+				<table class="product-table">
+					<thead>
+						<tr>
+							<th style="width: 60px;">ID</th>
+							<th style="width: 200px;">Tên sản phẩm</th>
+							<th style="width: 100px;">Giá</th>
+							<th style="width: 120px;">Ngày tạo</th>
+							<th style="width: 80px;">Hình ảnh</th>
+							<th style="width: 120px;">Danh mục</th>
+							<th style="width: 100px;">Trạng thái</th>
+							<th style="width: 100px;">Thao tác</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr ng-repeat="item in pager.items">
+							<td><strong>#{{item.id}}</strong></td>
+							<td class="product-name">{{item.name}}</td>
+							<td>
+								<span class="price-badge">{{item.price | currency}}</span>
+							</td>
+							<td>{{item.createDate | date : 'dd/MM/yyyy'}}</td>
+							<td>
+								<img ng-src="/images/products/{{item.image}}" 
+									 alt="{{item.name}}" 
+									 class="product-image"
+									 onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2265%22 height=%2265%22%3E%3Crect fill=%22%23ddd%22 width=%2265%22 height=%2265%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 text-anchor=%22middle%22 dy=%22.3em%22 fill=%22%23999%22 font-size=%2214%22%3ENo Image%3C/text%3E%3C/svg%3E'">
+							</td>
+							<td>
+								<span class="category-badge">{{item.category.name}}</span>
+							</td>
+							<td>
+								<span class="status-badge" ng-class="item.available ? 'available' : 'unavailable'">
+									{{item.available ? 'Còn hàng' : 'Hết hàng'}}
+								</span>
+							</td>
+							<td>
+								<div class="action-buttons">
+									<button class="btn-edit" ng-click="edit(item)" title="Chỉnh sửa">
+										<i class="fas fa-edit"></i>
+									</button>
+									<button class="btn-delete" ng-click="delete(item)" title="Xóa">
+										<i class="fas fa-trash"></i>
+									</button>
+								</div>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<!-- Pagination -->
+			<div class="table-footer">
+				<button class="pagination-btn nav" ng-click="pager.first()" title="Trang đầu">
+					<i class="fas fa-chevron-left"></i>
+					<i class="fas fa-chevron-left"></i>
+				</button>
+				<button class="pagination-btn nav" ng-click="pager.prev()" title="Trang trước">
+					<i class="fas fa-chevron-left"></i>
+				</button>
+				
+				<span class="pagination-info">
+					Trang {{pager.page + 1}} / {{pager.count}}
+				</span>
+
+				<button class="pagination-btn nav" ng-click="pager.next()" title="Trang sau">
+					<i class="fas fa-chevron-right"></i>
+				</button>
+				<button class="pagination-btn nav" ng-click="pager.last()" title="Trang cuối">
+					<i class="fas fa-chevron-right"></i>
+					<i class="fas fa-chevron-right"></i>
+				</button>
+			</div>
+		</div>
+
+		<!-- Empty State -->
+		<div class="table-card" ng-if="items && items.length === 0">
+			<div class="empty-state">
+				<i class="fas fa-inbox"></i>
+				<h3>Không có sản phẩm</h3>
+				<p>Chưa có sản phẩm nào trong hệ thống. Hãy thêm sản phẩm mới.</p>
+				<button class="btn-add" ng-click="addNew()" style="margin-top: 20px;">
+					<i class="fas fa-plus"></i>
+					Thêm sản phẩm đầu tiên
+				</button>
+			</div>
+		</div>
+
+		<!-- Loading State -->
+		<div class="table-card" ng-if="!items">
+			<div class="loading">
+				<div class="loading-spinner"></div>
+				<p style="margin-top: 20px;">Đang tải dữ liệu...</p>
+			</div>
+		</div>
+	</div>
+
+	
+</body>
+</html>

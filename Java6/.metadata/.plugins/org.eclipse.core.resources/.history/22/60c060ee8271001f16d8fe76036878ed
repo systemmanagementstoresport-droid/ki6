@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Developers</title>
+</head>
+<body>
+    <h1>Developers List</h1>
+    <a href="/developers/create">Create New Developer</a>
+    <table>
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Full Name</th>
+                <th>Salary</th>
+                <th>Allowance</th>
+                <th>Position</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="developer : ${developers}">
+                <td th:text="${developer.id}"></td>
+                <td th:text="${developer.fullName}"></td>
+                <td th:text="${developer.salary}"></td>
+                <td th:text="${developer.allowance}"></td>
+                <td th:text="${developer.position.name}"></td>
+                <td>
+                    <a th:href="@{/developers/delete/{id}(id=${developer.id})}">Delete</a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+</html>

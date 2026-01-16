@@ -1,0 +1,19 @@
+<div xmlns:th="http://www.thymeleaf.org">
+    <div class="d-inline-block position-relative">
+        
+        <a th:href="@{/cart/view}" class="text-decoration-none">
+            <i class="fa-solid fa-cart-shopping" style="font-size: 30px; color: orangered;"></i>
+        </a>
+
+        <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+              style="font-size: 0.7rem;">
+            {{cart.count}}
+        </span>
+    </div>
+
+    <div class="mt-1 text-center">
+        <a th:href="@{/cart/view}" class="text-dark fw-bold text-decoration-none">
+            $ {{cart.amount | number : 2}}
+        </a>
+    </div>
+</div>

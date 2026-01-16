@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename type &apos;Poly.store.controller.CateRestController&apos; to &apos;Bai3_CateRestController&apos;&#x0D;&#x0A;- Original project: &apos;Ps32722_phuongnam_lab5_Java6&apos;&#x0D;&#x0A;- Original element: &apos;Poly.store.controller.CateRestController&apos;&#x0D;&#x0A;- Renamed element: &apos;Poly.store.controller.Bai3_CateRestController&apos;&#x0D;&#x0A;- Update references to refactored element&#x0D;&#x0A;- Update textual occurrences in comments and strings" description="Rename type &apos;CateRestController&apos;" flags="589830" id="org.eclipse.jdt.ui.rename.type" input="/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;Poly.store.controller{CateRestController.java[CateRestController" matchStrategy="1" name="Bai3_CateRestController" qualified="false" references="true" similarDeclarations="false" stamp="1722167973267" textual="false" version="1.0"/>
+</session>

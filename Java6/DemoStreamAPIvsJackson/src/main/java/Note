@@ -1,0 +1,13 @@
+reading: Json String->java Object
+-> readTree(souce): JsonNode
+->readValue(souce,Class<T>):T
+
+Writing: javaObject->JsonString
+->writeValueBytes(Object):byte[] //chuyen doi doi tuong java-> mang byte noi dung la json
+->writValueAsString(object): String // doi doi tuong sang chuoi json
+->writValue(souce,object): String // ghi doi tuong vao 1 souce, souce do co the la: writer/OutputStream/File
+->writerWithDefaultPrettyPrinter().writeVlaueAsString(obkect)
+
+DOc mot node: JsonNode.get(key): json node
+chuyen doi kieu du lieu thich hop: json node.asType(): type
+Doc mang: jsonNode.iterator(): Iterator<JsonNode>

@@ -1,0 +1,470 @@
+/* custom.css */
+/* CSS LIST */
+body {
+    background-color: #f8f9fa;
+    font-family: Arial, sans-serif;
+}
+
+.card {
+    transition: transform 0.3s;
+}
+
+.img-small {
+    max-width: 100%; /* Đảm bảo hình ảnh chiếm toàn bộ chiều rộng thẻ card */
+    height: 290px;   /* Đặt chiều cao cố định nếu cần */
+    object-fit: cover; /* Đảm bảo hình ảnh giữ tỉ lệ và cắt phần thừa */
+}
+
+.card:hover {
+    transform: translateY(-10px);
+}
+
+.card-body {
+    padding: 15px;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    margin-bottom: 15px;
+}
+
+.text-primary {
+    font-size: 1.2rem;
+}
+
+.btn-success {
+    background-color: #28a745;
+    border: none;
+}
+
+.btn-success:hover {
+    background-color: #218838;
+}
+
+@media (max-width: 576px) {
+    .col-sm-12 {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+}
+
+/* css cua index */
+.header {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 200px; /* Chiều cao của header */
+	background-color:b; /* Màu nền của header */
+	border-bottom: 1px solid #dee2e6; /* Đường viền dưới của header */
+	position: relative;
+	 background-image: url('/assets/img/background.png'); /* Đặt đường dẫn đến hình nền */
+    background-size: cover; /* Làm cho hình nền phủ kín toàn bộ phần tử */
+    background-position: center; /* Canh giữa hình nền */
+    background-repeat: no-repeat; /* Ngăn hình nền lặp lại */
+}
+
+.imglogo {
+	width: 125px;
+	height: 125px;
+	border-radius: 120px;
+	margin: 12px;
+	background-color: transparent; /* Đặt nền của phần tử thành trong suốt */
+}
+
+.header-title {
+	font-size: 3rem; /* Kích thước chữ tiêu đề */
+	font-weight: bold;
+	background: linear-gradient(45deg, #ff0000, #ff007f, #ffcc00, #ff6600);
+	/* Màu gradient của chữ */
+	-webkit-background-clip: text;
+	/* Cắt nền theo chữ cho trình duyệt WebKit */
+	background-clip: text; /* Cắt nền theo chữ */
+	color: transparent; /* Chữ trong suốt để hiện gradient */
+	text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2); /* Hiệu ứng bóng chữ */
+	margin: 0; /* Loại bỏ khoảng cách mặc định */
+	text-align: center;
+	flex: 1;
+}
+
+/* Css của chi tiết sản phẩm */
+/* Đặt đường dẫn CSS của bạn vào đây */
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+    margin: 0;
+    padding: 0;
+}
+
+.poly-item-detail {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.product-container {
+    display: flex;
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.product-image {
+    flex: 1;
+    text-align: center;
+    margin-right: 20px;
+}
+
+.product-image img {
+    max-width: 100%;
+    border-radius: 8px;
+}
+
+.product-details {
+    flex: 2;
+}
+
+.product-details ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.product-details li {
+    margin-bottom: 10px;
+}
+
+.product-name {
+    font-size: 28px; /* Larger font size */
+    font-weight: bold; /* Bold text */
+}
+
+.product-price {
+    color: red;
+    font-size: 24px; /* Larger font size */
+    font-weight: bold; /* Bold text */
+}
+
+.product-price .currency-symbol {
+    font-size: 24px; /* Match the font size of the price */
+    font-weight: bold; /* Bold text */
+}
+
+.product-date,
+.product-category {
+    color: gray;
+    font-size: 18px; /* Larger font size */
+    font-weight: bold; /* Bold text */
+}
+
+.related-products {
+    margin-top: 20px;
+}
+
+.related-products .panel {
+    background: white;
+    border-radius: 8px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.related-products .panel-heading {
+    background-color: #007bff;
+    color: white;
+    padding: 10px;
+    border-radius: 8px 8px 0 0;
+    font-size: 22px; /* Larger font size */
+    font-weight: bold; /* Bold text */
+}
+
+.related-products .panel-body {
+    padding: 10px;
+}
+
+.related-products ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.related-products li {
+    margin-bottom: 10px;
+}
+
+.related-products a {
+    color: #007bff;
+    text-decoration: none;
+    font-size: 20px; /* Larger font size */
+    font-weight: bold; /* Bold text */
+}
+
+.related-products a:hover {
+    text-decoration: underline;
+}
+/* CSS FOOTER */
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    background-color: #f5f5f5;
+}
+
+.footer {
+    background-color: black;
+    padding: 20px 0;
+    color:white;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.footer-section {
+    flex: 1;
+    margin: 10px;
+    min-width: 200px;
+}
+
+.footer-section h3 {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 10px;
+   
+}
+
+.footer-section p, .footer-section ul {
+    font-size: 14px;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+.footer-section ul {
+    list-style: none;
+}
+
+.footer-section ul li {
+    margin-bottom: 5px;
+}
+
+.footer-section ul li a {
+    text-decoration: none;
+     color: white;
+}
+
+.footer-section ul li a:hover {
+    text-decoration: underline;
+}
+
+.social-icons {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.social-icons a img {
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    transition: transform 0.3s;
+}
+
+.social-icons a img:hover {
+    transform: scale(1.1);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 10px 0;
+    background-color: #e9e9e9;
+    margin-top: 20px;
+}
+
+.footer-bottom p {
+    margin: 0;
+    font-size: 14px;
+}
+/*Category css */
+/* Đặt kích thước chiều ngang cho menu dropdown */
+
+        /*Gio hang css*/
+        /* Định dạng chung cho giỏ hàng */
+.cart-card {
+    background-color: #007bff; /* Màu nền xanh */
+    border: none; /* Loại bỏ đường viền của card */
+    border-radius: 10px; /* Bo tròn góc của card */
+    padding: 15px; /* Đặt khoảng cách bên trong card */
+    color: #fff; /* Màu chữ trắng */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2); /* Hiệu ứng đổ bóng */
+    max-width: 300px; /* Chiều rộng tối đa của card */
+    margin: 10px; /* Khoảng cách bên ngoài card */
+    display: flex;
+    align-items: center; /* Căn giữa theo trục dọc */
+    justify-content: center; /* Căn giữa theo trục ngang */
+    flex-direction: column; /* Đặt các phần tử theo cột */
+}
+
+/* Định dạng icon giỏ hàng */
+.cart-icon {
+    font-size: 40px; /* Kích thước lớn của icon */
+    margin-bottom: 10px; /* Khoảng cách giữa icon và link */
+}
+
+/* Định dạng link giỏ hàng */
+.cart-link {
+    color: #fff; /* Màu chữ trắng */
+    font-size: 16px; /* Kích thước chữ */
+    text-decoration: none; /* Loại bỏ gạch chân của link */
+    text-align: center; /* Căn giữa chữ */
+    font-weight: bold; /* Đặt chữ đậm */
+}
+
+/* Đặt màu sắc và kiểu khi hover vào link */
+.cart-link:hover {
+    color: #ffc107; /* Màu chữ khi hover */
+    text-decoration: underline; /* Đặt gạch chân khi hover */
+}
+/*CSS SHOPPING CART*/
+/* Cấu hình cho bảng giỏ hàng */
+.table {
+    margin-bottom: 1rem;
+    color: #212529;
+}
+
+.table thead th {
+    background-color: #007bff; /* Màu nền cho tiêu đề bảng */
+    color: white; /* Màu chữ cho tiêu đề bảng */
+}
+
+.table tbody td {
+    text-align: center; /* Canh giữa chữ trong các ô của bảng */
+}
+
+.table input[type="number"] {
+    text-align: center; /* Canh giữa chữ trong ô input số */
+}
+
+/* Cấu hình cho tiêu đề và phần nội dung giỏ hàng */
+.card {
+    border: 1px solid #ddd; /* Đường viền cho card */
+    border-radius: 0.25rem; /* Bo tròn các góc của card */
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1); /* Đổ bóng nhẹ cho card */
+    margin-bottom: 1rem;
+}
+
+.card-header {
+    font-size: 1.25rem; /* Kích thước chữ của tiêu đề card */
+    font-weight: bold; /* Đậm chữ tiêu đề card */
+}
+
+.card-body {
+    padding: 1.25rem; /* Padding cho nội dung card */
+}
+
+.card-footer {
+    padding: 0.75rem 1.25rem; /* Padding cho phần chân card */
+    background-color: #f8f9fa; /* Màu nền cho phần chân card */
+}
+
+.btn {
+    font-size: 1rem; /* Kích thước chữ cho các nút */
+    font-weight: bold; /* Đậm chữ cho các nút */
+}
+
+.btn-danger {
+    background-color: #dc3545; /* Màu nền đỏ cho nút xóa và nút xóa toàn bộ */
+    border: none; /* Không có đường viền cho nút */
+}
+
+.btn-danger:hover {
+    background-color: #c82333; /* Màu nền khi hover vào nút xóa */
+}
+
+.btn-primary {
+    background-color: #007bff; /* Màu nền xanh cho nút thanh toán */
+    border: none; /* Không có đường viền cho nút */
+}
+
+.btn-primary:hover {
+    background-color: #0056b3; /* Màu nền khi hover vào nút thanh toán */
+}
+/**/
+.panel-primary {
+    border-color: #007bff;
+}
+
+.panel-primary .panel-heading {
+    background-color: #007bff;
+    border-color: #007bff;
+    color: white;
+    font-size: 1.25rem;
+    font-variant: small-caps;
+    padding: 10px;
+}
+
+.panel-body {
+    padding: 15px;
+}
+
+.panel-footer {
+    padding: 10px;
+    background-color: #f7f7f7;
+    border-top: 1px solid #dee2e6;
+}
+
+.table {
+    margin-bottom: 0;
+    border: 1px solid #dee2e6;
+}
+
+.table thead th {
+    background-color: gray;
+    text-align: center;
+}
+
+.table tbody tr {
+    text-align: center;
+    vertical-align: middle;
+}
+
+.table tbody tr img {
+    max-width: 100%;
+    height: auto;
+}
+
+.table tbody tr input {
+    text-align: center;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    border-color: #dc3545;
+}
+
+.btn-danger:hover {
+    background-color: #c82333;
+    border-color: #bd2130;
+}
+
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+}
+
+.btn-primary:hover {
+    background-color: #0069d9;
+    border-color: #0062cc;
+}
+
+.btn-sm {
+    padding: 5px 10px;
+    font-size: 0.875rem;
+}
+
+.glyphicon {
+    margin-right: 5px;
+}
+        

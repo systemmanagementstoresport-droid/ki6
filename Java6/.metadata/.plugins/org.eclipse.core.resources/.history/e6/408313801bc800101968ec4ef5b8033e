@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="app">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" />
+  <style>
+    body {
+      background: #f5f7fa;
+      font-family: "Segoe UI", sans-serif;
+    }
+    .sidebar {
+      width: 260px;
+      height: 100vh;
+      background: #1f2937;
+      position: fixed;
+      top: 0;
+      left: 0;
+      padding-top: 20px;
+      color: white;
+    }
+    .sidebar h2 {
+      text-align: center;
+      font-size: 22px;
+      margin-bottom: 30px;
+      font-weight: 600;
+      color: #4ade80;
+    }
+    .sidebar a {
+      display: block;
+      padding: 12px 25px;
+      color: #e5e7eb;
+      text-decoration: none;
+      font-size: 15px;
+      transition: 0.2s;
+    }
+    .sidebar a:hover {
+      background: #374151;
+      color: #fff;
+    }
+    .content {
+      margin-left: 260px;
+      padding: 25px;
+    }
+    .header-box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+      margin-bottom: 25px;
+    }
+    footer {
+      margin-top: 40px;
+      text-align: center;
+      padding: 20px;
+      font-weight: 600;
+      color: #6b7280;
+    }
+  </style>
+</head>
+<body>
+  <div class="sidebar">
+    <h2>Admin Panel</h2>
+  <div ng-include="'/assets/admin/_menu.html'"></div>
+  </div>
+
+  <div class="content">
+    <div class="header-box">
+      <h2>Dashboard</h2>
+      <p>Welcome to your administration panel.</p>
+    </div>
+    <div class="ng-view"></div>
+  </div>
+
+  <footer>FPT Polytechnic © 2025. All rights reserved.</footer>
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
+  <script src="/assets/admin/js/admin-app.js"></script>
+  <script src="/assets/admin/js/product-ctrl.js"></script>
+  <script src="/assets/admin/js/authority-ctrl.js"></script>
+</body>
+</html>

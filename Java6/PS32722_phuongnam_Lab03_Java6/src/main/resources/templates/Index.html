@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Lab3_Java6</title>
+</head>
+<style>
+/* CSS cho form */
+.form-container {
+	max-width: 600px; /* Đặt chiều rộng tối đa của form */
+	margin: 0 auto; /* Căn giữa form trong trang */
+	padding: 10px; /* Khoảng cách bên trong form */
+	border-radius: 10px; /* Đặt border radius */
+	box-shadow: 3px 3px 20px orange; /* Áp dụng hiệu ứng drop shadow */
+}
+
+h2 {
+	text-align: center; /* Căn giữa tiêu đề */
+	margin-bottom: 20px; /* Khoảng cách dưới tiêu đề */
+	color: white;
+	background-color: gray;
+}
+
+h3 {
+	font-size: 16px; /* Kích thước font cho tiêu đề */
+	margin-bottom: 10px; /* Khoảng cách dưới tiêu đề */
+	color: brown;
+}
+
+a.button {
+	display: inline-block; /* Hiển thị như block element */
+	padding: 8px 86px; /* Đặt padding cho button */
+	background-color: gold; /* Màu nền */
+	color: white; /* Màu chữ */
+	text-decoration: none; /* Bỏ gạch chân */
+	border: none; /* Không có border */
+	border-radius: 5px; /* Đặt border radius */
+	cursor: pointer;
+	/* Biến con trỏ thành bàn tay khi di chuyển qua button */
+	margin-top: 10px; /* Khoảng cách giữa các button */
+}
+
+a.button:hover {
+	background-color: pink;
+} /* Màu nền khi di chuột qua */
+</style>
+<body>
+	<div class="dsgindex">
+		<div class="form-container">
+
+
+			<form>
+				<h2>Danh Sách Bài Tập Lab3</h2>
+				<h3>Data binding</h3>
+				<a href="/student/form" class="button">Xem Bài 1</a> <br>
+
+				<h3>Validation</h3>
+				<a href="/validation/form" class="button">Xem Bài2</a> <br>
+				<h3>Switch language</h3>
+				<a href="/home/index" class="button">Xem Bài3</a> <br>
+
+
+			</form>
+		</div>
+	</div>
+
+</body>
+</html>

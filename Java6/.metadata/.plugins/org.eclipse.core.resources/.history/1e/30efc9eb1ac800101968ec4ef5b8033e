@@ -1,0 +1,30 @@
+<nav class="navbar navbar-inverse" style="font-variant: small-caps;">
+	<div class="container-fluid">
+        <div class="navbar-header">
+            <a class="navbar-brand" href="/admin">
+                <i class="fa fa-dashboard fa-fw"></i> Java 6 Admin
+            </a>
+        </div>
+        
+        <ul class="nav navbar-nav">
+			<li><a href="/"><i class="fa fa-home fa-fw"></i> Home</a></li>
+			<li><a href="#!product"><i class="fa fa-cube fa-fw"></i> Products</a></li>
+			<li><a href="#!authorize"><i class="fa fa-lock fa-fw"></i> Authorizing</a></li>
+            </ul>
+
+        <ul class="nav navbar-nav navbar-right">
+            <li><a href="#"><i class="fa fa-bell"></i> Notifications <span class="badge">4</span></a></li>
+            
+            <li class="dropdown">
+                <a href="#" class="dropdown-toggle" data-toggle="dropdown" role="button" aria-haspopup="true" aria-expanded="false">
+                    <i class="fa fa-user"></i> Admin User <span class="caret"></span>
+                </a>
+                <ul class="dropdown-menu">
+                    <li><a href="#"><i class="fa fa-gear"></i> Settings</a></li>
+                    <li role="separator" class="divider"></li>
+                    <li><a href="/security/logoff"><i class="fa fa-sign-out"></i> Sign Out</a></li>
+                </ul>
+            </li>
+		</ul>
+	</div>
+</nav>

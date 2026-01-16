@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="app">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+	<title>Java 6 Store Administration</title>
+	
+	<!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    
+    <!-- Giữ nguyên các thư viện Angular & JQuery/Bootstrap CDN -->
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+	<!-- Lưu ý: Đã loại bỏ Bootstrap CSS/JS để chuyển sang Tailwind -->
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
+	
+	<style>
+		body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Gray 100 */
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        .main-container {
+            flex: 1; /* Cho phép main content chiếm hết không gian còn lại */
+            padding: 1rem 2rem;
+        }
+        .content-wrapper {
+            display: flex;
+            gap: 2rem;
+            flex-direction: column; /* Stack on mobile */
+        }
+        .sidebar-wrapper {
+            width: 100%; /* Full width on mobile */
+        }
+        .main-content {
+            width: 100%;
+        }
+        .header-admin {
+            background-color: #10b981; /* Emerald 500 */
+            color: white;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Desktop Layout (Màn hình lớn) */
+        @media (min-width: 1024px) {
+            .content-wrapper {
+                flex-direction: row;
+            }
+            .sidebar-wrapper {
+                width: 16rem; /* Cố định sidebar 256px */
+                flex-shrink: 0;
+            }
+            .main-content {
+                flex-grow: 1;
+            }
+        }
+	</style>
+</head>
+<body ng-controller="MainCtrl" class="antialiased">
+	
+    <!-- Header Admin -->
+	<header class="p-4">
+		<div class="header-admin">
+			<h2 class="text-3xl font-extrabold tracking-tight">Website Administration</h2>
+		</div>
+	</header>
+	
+    <!-- Main Content Wrapper -->
+	<div class="main-container">
+        <div class="content-wrapper">
+            
+            <!-- Sidebar / Menu (ng-include) -->
+            <div class="sidebar-wrapper">
+                <!-- Nội dung menu sẽ được chèn từ /assets/admin/_menu.html -->
+                <div ng-include="'/assets/admin/_menu.html'"></div>
+            </div>
+
+            <!-- Main Application View (ng-view) -->
+            <main class="main-content">
+                <div class="ng-view p-6 bg-white rounded-xl shadow-lg min-h-[70vh]">
+                    <!-- Nội dung trang sẽ tải tại đây -->
+                </div>
+            </main>
+        </div>
+	</div>
+	
+    <!-- Footer -->
+	<footer class="mt-8 p-4 bg-gray-200 shadow-inner">
+		<div class="text-center">
+			<h3 class="text-base font-semibold text-gray-700">FPT Polytechnic &copy; 2021. All rights reserved.</h3>
+		</div>
+	</footer>
+	
+	<!-- User-defined Scripts (Cần cung cấp nội dung cho các file này) -->
+	<script src="/assets/admin/js/admin-app.js"></script>
+	<script src="/assets/admin/js/product-ctrl.js"></script>
+	<script src="/assets/admin/js/authority-ctrl.js"></script>
+    
+    <!-- Placeholder cho Main Controller (đảm bảo ng-controller="MainCtrl" hoạt động) -->
+   
+</body>
+</html>

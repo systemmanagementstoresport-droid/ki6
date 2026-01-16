@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Demo Json Java6</title>
+</head>
+<body>
+	<script>
+		var x = {
+			"name" : "Vũ Phương Nam",
+			"gender" : true,
+			"Marks" : 9.5,
+			"contact" : {
+				"Email" : "namvp@gmail.com",
+				"phone" : "0987654245"
+			},
+			"subject" : [ "WEb2024", "COM1018" ]
+		}
+		//suat doi tuong
+		console.log(x);
+		//truy suat thuộc tính
+		x.name=x['name'].toUpperCase();
+		console.log(x.name,x.contact.Email,x.subject[0])
+		//truy suất theo key
+		for(var key in x){
+			console.log(key,x[key])
+		}
+		//chuyển đổi json qua dạng chuối
+		var text= JSON.stringify(x)
+		console.log(text)
+			//chuyển đổi chuỗi  qua đối tượng
+		var obj = JSON.parse(text)
+		console.log(obj)
+		
+	</script>
+
+
+</body>
+</html>

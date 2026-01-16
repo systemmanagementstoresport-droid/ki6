@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy element &apos;AuthConfig.java&apos; to &apos;Ps32722_phuongnam_lab6_Java6/src/main/java/Poly.com.config&apos;&#x0D;&#x0A;- Original project: &apos;Dangthpc04349_Lab06_Java6&apos;&#x0D;&#x0A;- Destination element: &apos;Ps32722_phuongnam_lab6_Java6/src/main/java/Poly.com.config&apos;&#x0D;&#x0A;- Original element: &apos;com.poly.AuthConfig.java&apos;" description="Copy compilation unit" destination="=Ps32722_phuongnam_lab6_Java6/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;Poly.com.config" element1="/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.poly{AuthConfig.java" files="0" flags="589830" folders="0" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyResources" stamp="1722063726892" units="1" version="1.0"/>
+</session>

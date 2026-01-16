@@ -1,0 +1,52 @@
+[
+    {
+        "name": "Linh",
+        "gender": true,
+        "Marks": 9.0,
+        "contact": {
+            "Email": "linh@gmail.com",
+            "phone": "0987654321"
+        },
+        "subject": ["WEb2024", "COM1018"]
+    },
+    {
+        "name": "Long",
+        "gender": true,
+        "Marks": 8.5,
+        "contact": {
+            "Email": "long@gmail.com",
+            "phone": "0987654322"
+        },
+        "subject": ["WEb2024", "COM1018"]
+    },
+    {
+        "name": "Hoàng",
+        "gender": true,
+        "Marks": 9.2,
+        "contact": {
+            "Email": "hoang@gmail.com",
+            "phone": "0987654323"
+        },
+        "subject": ["WEb2024", "COM1018"]
+    },
+    {
+        "name": "Mai",
+        "gender": false,
+        "Marks": 9.7,
+        "contact": {
+            "Email": "mai@gmail.com",
+            "phone": "0987654324"
+        },
+        "subject": ["WEb2024", "COM1018"]
+    },
+    {
+        "name": "Trâm Anh",
+        "gender": false,
+        "Marks": 9.3,
+        "contact": {
+            "Email": "tram.anh@gmail.com",
+            "phone": "0987654325"
+        },
+        "subject": ["WEb2024", "COM1018"]
+    }
+]

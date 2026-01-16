@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+ <style>
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+      
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+
+        ul {
+            list-style-type: none;
+        }
+
+        li {
+            padding: 5px;
+            margin: 5px;
+            border-bottom: 1px solid #ddd;
+        }
+    </style>
+<body>
+    <!-- Đường dẫn tới hình ảnh -->
+    <img th:src="@{/images/logo.jpg}" style="height: 80px">
+
+    <!-- Thay thế nội dung của nav bằng nội dung từ file menu.html -->
+    <nav th:replace="~{/layout/menu.html}"></nav>
+
+    <!-- Hiển thị thông điệp -->
+    <h1 th:text="${message}"></h1>
+
+    <!-- Sử dụng đối tượng sv để hiển thị thông tin -->
+    <ul th:object="${sv}">
+        <li th:text="*{name}"></li>
+        <li th:text="*{marks}"></li>
+        <li th:text="*{contact.email}"></li>
+    </ul>
+</body>
+</html>

@@ -1,0 +1,9 @@
+<a th:href="@{/cart/view}" class="btn btn-light position-relative border shadow-sm text-dark">
+    <i class="fa-solid fa-cart-shopping text-danger me-2"></i> 
+    
+    <span class="fw-bold">$ {{cart.amount | number : 2}}</span>
+    
+    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger border border-light">
+        {{cart.count}}
+    </span>
+</a>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>Java 6 Store Administration</title>
+
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
+	
+<style>
+/* --- GLOBAL RESET & BASE STYLING --- */
+:root {
+    --color-primary: #3b82f6;      /* Blue 500 */
+    --color-secondary: #8b5cf6;    /* Violet 500 */
+    --color-background: #f4f6f9;   /* Light Gray Background */
+    --color-sidebar: #ffffff;
+    --color-text-dark: #1f2937;    /* Dark Gray Text */
+    --color-text-light: #4b5563;   /* Medium Gray Text */
+    --color-border: #e5e7eb;       /* Light Border */
+    --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";
+    background: var(--color-background);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: var(--color-text-dark);
+}
+
+body.container {
+    max-width: 100%;
+    padding: 0;
+    margin: 0;
+}
+
+/* --- ADMIN WRAPPER & LAYOUT --- */
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* --- LEFT SIDEBAR (CLEAN & SHADOWED) --- */
+.sidebar {
+    width: 260px; /* Thu gọn Sidebar */
+    background: var(--color-sidebar);
+    border-right: 1px solid var(--color-border);
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+    z-index: 1000;
+    box-shadow: var(--shadow-md);
+}
+
+.sidebar-brand {
+    padding: 25px 25px;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.sidebar-brand h2 {
+    color: var(--color-primary); /* Đặt tiêu đề thương hiệu màu Primary */
+    font-size: 20px;
+    font-weight: 700;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    letter-spacing: 0;
+}
+
+.sidebar-brand h2:before {
+    content: "🚀";
+    font-size: 24px;
+}
+
+.sidebar-subtitle {
+    color: var(--color-text-light);
+    font-size: 12px;
+    margin-top: 3px;
+    font-weight: 400;
+}
+
+/* Styling cho Menu (Giả định _menu.html sử dụng class nav) */
+.nav-sidebar > li > a {
+    padding: 12px 25px;
+    color: var(--color-text-light);
+    font-weight: 500;
+    border-left: 3px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.nav-sidebar > li > a:hover {
+    color: var(--color-text-dark);
+    background-color: #f3f4f6;
+}
+
+.nav-sidebar > li.active > a,
+.nav-sidebar > li.active > a:hover {
+    color: var(--color-primary);
+    background-color: #eff6ff; /* Nền xanh nhạt khi active */
+    border-left-color: var(--color-primary);
+}
+
+
+/* --- MAIN CONTENT AREA --- */
+.main-content {
+    margin-left: 260px; /* Theo chiều rộng mới của sidebar */
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    width: calc(100% - 260px);
+}
+
+/* --- HEADER (Tối giản) --- */
+header.row {
+    margin: 0;
+    background: var(--color-sidebar);
+    border-bottom: 1px solid var(--color-border);
+    box-shadow: var(--shadow-sm);
+    padding: 20px 30px;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+}
+
+header .alert {
+    background: transparent;
+    border: none;
+    margin: 0;
+    padding: 0;
+}
+
+header h2 {
+    margin: 0;
+    color: var(--color-text-dark);
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+header h2:before {
+    content: "📊";
+    font-size: 24px;
+}
+
+/* --- MAIN CONTENT & NG-VIEW --- */
+main {
+    flex: 1;
+    padding: 30px; /* Giảm padding để tận dụng không gian */
+    background: var(--color-background);
+}
+
+main .ng-view {
+    background: white;
+    padding: 30px;
+    border-radius: 8px; /* Bo góc nhẹ */
+    box-shadow: 0 4px 12px rgba(0,0,0,0.08); /* Đổ bóng sâu hơn để tạo cảm giác nổi */
+    border: 1px solid var(--color-border);
+    min-height: 80vh;
+    margin: 0;
+    transition: all 0.3s ease;
+}
+
+/* --- FOOTER --- */
+footer {
+    background: var(--color-sidebar);
+    border-top: 1px solid var(--color-border);
+    margin-top: auto;
+}
+
+footer .panel-body {
+    padding: 15px 30px;
+}
+
+footer h3 {
+    font-size: 13px;
+    font-weight: 400;
+    color: var(--color-text-light);
+    gap: 6px;
+}
+
+footer h3:before {
+    content: "©"; /* Thay đổi icon footer */
+    font-size: 14px;
+}
+
+/* --- UTILITY & DECORATIVE --- */
+.page-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--color-text-dark);
+}
+
+/* Nút bấm (Tối ưu hóa màu sắc cho thiết kế clean) */
+.btn-primary {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+}
+.btn-primary:hover, .btn-primary:focus {
+    background-color: #2563eb;
+    border-color: #2563eb;
+}
+
+/* Loại bỏ các chi tiết gradient không cần thiết để giữ sự tối giản */
+.sidebar-brand::after,
+header.row::after {
+    display: none;
+}
+
+/* Tùy chỉnh Tab (cho Product Index) */
+.nav-tabs {
+    border-bottom: 2px solid var(--color-border);
+    margin-bottom: 20px;
+}
+
+.nav-tabs > li > a {
+    color: var(--color-text-light);
+    border: none !important;
+    padding: 10px 15px;
+    transition: color 0.2s ease;
+}
+
+.nav-tabs > li > a:hover {
+    color: var(--color-text-dark);
+    background-color: transparent !important;
+}
+
+.nav-tabs > li.active > a,
+.nav-tabs > li.active > a:hover,
+.nav-tabs > li.active > a:focus {
+    color: var(--color-primary) !important;
+    border: none !important;
+    border-bottom: 3px solid var(--color-primary) !important; /* Thanh active dưới tab */
+    background-color: transparent !important;
+}
+
+/* --- RESPONSIVE (Giữ nguyên logic của bạn) --- */
+@media (max-width: 768px) {
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: relative;
+    }
+    .main-content {
+        margin-left: 0;
+        width: 100%;
+    }
+    header.row {
+        padding: 15px 20px;
+    }
+    main {
+        padding: 15px;
+    }
+    main .ng-view {
+        padding: 20px;
+        min-height: 500px;
+        box-shadow: none; /* Bỏ bóng ở mobile */
+    }
+    .sidebar-brand {
+        padding: 15px 20px;
+    }
+}
+</style>
+</head>
+<body class="container" ng-app="app">
+	<div class="admin-wrapper">
+		<!-- SIDEBAR -->
+		<aside class="sidebar">
+			<div class="sidebar-brand">
+				<h2>Admin Panel</h2>
+				<div class="sidebar-subtitle">Java 6 Store Management</div>
+			</div>
+			<div ng-include="'/assets/admin/_menu.html'"></div>
+		</aside>
+
+		<!-- MAIN CONTENT -->
+		<div class="main-content">
+			<header class="row">
+				<h2 class="alert alert-success">Website Administration</h2>
+			</header>
+			
+			<main>
+				<div class="ng-view"></div>
+			</main>
+			
+			<footer>
+				<div class="panel panel-default">
+					<div class="panel-body text-center">
+						<h3>FPT Polytechnic &copy; 2021. All rights reserved.</h3>
+					</div>
+				</div>
+			</footer>
+		</div>
+	</div>
+
+	<!-- User-defined Scripts -->
+	<script src="/assets/admin/js/admin-app.js"></script>
+	<script src="/assets/admin/js/product-ctrl.js"></script>
+	<script src="/assets/admin/js/authority-ctrl.js"></script>
+</body>
+</html>

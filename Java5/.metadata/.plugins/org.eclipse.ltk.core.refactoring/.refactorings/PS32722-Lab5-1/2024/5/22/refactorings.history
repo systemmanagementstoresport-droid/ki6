@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring accessors="true" comment="Delete 2 elements from project &apos;PS32722-Lab5-1&apos;&#x0D;&#x0A;- Original project: &apos;PS32722-Lab5-1&apos;&#x0D;&#x0A;- Original elements:&#x0D;&#x0A;     register-form.jsp&#x0D;&#x0A;     views-accounts.jsp" description="Delete elements" element1="src/main/webapp/views/register-form.jsp" element2="src/main/webapp/views/views-accounts.jsp" elements="0" flags="589830" id="org.eclipse.jdt.ui.delete" resources="2" stamp="1716893153898" subPackages="false" version="1.0"/>
+</session>

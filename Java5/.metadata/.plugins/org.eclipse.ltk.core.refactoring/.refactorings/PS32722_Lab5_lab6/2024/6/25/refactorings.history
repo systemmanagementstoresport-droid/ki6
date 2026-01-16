@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy element &apos;Session.java&apos; to &apos;PS32722_java5final_de3/src/main/java/com.poly.entity&apos;&#x0D;&#x0A;- Original project: &apos;PS32722_Lab5_lab6&apos;&#x0D;&#x0A;- Destination element: &apos;PS32722_java5final_de3/src/main/java/com.poly.entity&apos;&#x0D;&#x0A;- Original element: &apos;com.lab5.model.Session.java&apos;" description="Copy compilation unit" destination="=PS32722_java5final_de3/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.poly.entity" element1="/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.lab5.model{Session.java" files="0" flags="589830" folders="0" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyResources" stamp="1718694359667" units="1" version="1.0"/>
+</session>

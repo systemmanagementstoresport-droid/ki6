@@ -1,0 +1,122 @@
+<div xmlns:th="http://www.thymeleaf.org" th:replace="~{/layout/index :: dynamic (~{::main})}">
+    <main>
+        <div class="container py-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="fw-bold text-dark">Sản phẩm nổi bật</h3>
+            </div>
+
+            <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+                <div th:each="p: ${items}" class="col">
+                    
+                    <div class="card h-100 border-0 shadow-sm product-card">
+                        
+                        <div class="position-relative overflow-hidden card-img-wrapper">
+                            <a th:href="@{|/product/detail/${p.id}|}">
+                                <img th:src="@{|/assets/images/${p.image}|}" 
+                                     class="card-img-top" 
+                                     alt="Product Image">
+                            </a>
+                            </div>
+
+                        <div class="card-body d-flex flex-column">
+                            <h5 class="card-title text-truncate mb-1">
+                                <a th:href="@{|/product/detail/${p.id}|}" 
+                                   th:utext="${p.name}" 
+                                   class="text-decoration-none text-dark fw-bold product-name">
+                                </a>
+                            </h5>
+                            
+                            <div class="mb-3">
+                                <span class="text-danger fw-bold fs-5">$[[${p.price}]]</span>
+                                </div>
+
+                            <div class="mt-auto d-flex justify-content-between align-items-center">
+                                <div class="w-100" th:replace="~{/product/_actions::item_id(${p.id})}"></div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+<style>
+/* === 1. GLOBAL SETTINGS === */
+body {
+    background-color: #f4f6f9; /* Màu nền tổng thể xám nhạt để làm nổi các Card trắng */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* === 2. CART WIDGET (Giỏ hàng) === */
+.bg-orange-light { background-color: #fff0e6; }
+.text-orange { color: #ff4500; }
+.small-label { font-size: 0.75rem; letter-spacing: 1px; }
+
+.icon-circle {
+    width: 50px; height: 50px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    transition: all 0.3s ease;
+}
+
+.cart-widget { transition: all 0.3s ease; border: 1px solid transparent; background: #fff;}
+.cart-widget:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important;
+    border-color: #ff4500;
+}
+.cart-widget:hover .icon-circle {
+    background-color: #ff4500; color: white; transform: rotate(-10deg);
+}
+.cart-widget:hover .cart-info span.text-dark { color: #ff4500 !important; }
+
+
+/* === 3. CATEGORY LIST (Danh mục) === */
+.category-link { transition: all 0.2s; }
+.category-link:hover {
+    background-color: #f8f9fa;
+    color: #0d6efd !important; /* Primary Blue */
+    padding-left: 1.5rem !important; /* Hiệu ứng đẩy chữ sang phải */
+}
+.category-link:hover i { color: #0d6efd !important; }
+.category-link:hover span { color: #0d6efd !important; }
+
+
+/* === 4. PRODUCT CARD (Sản phẩm) === */
+.product-card {
+    transition: all 0.3s ease;
+    border-radius: 12px;
+    background: #fff;
+}
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 .5rem 1.5rem rgba(0,0,0,.1)!important;
+}
+
+/* Vùng ảnh sản phẩm */
+.card-img-wrapper {
+    height: 220px; /* Chiều cao ảnh */
+    display: flex; align-items: center; justify-content: center;
+    background-color: #fff;
+    border-bottom: 1px solid #f0f0f0;
+}
+.card-img-top {
+    max-height: 100%; max-width: 100%;
+    object-fit: contain; /* Đảm bảo ảnh không bị méo */
+    padding: 15px;
+    transition: transform 0.5s ease;
+}
+.product-card:hover .card-img-top { transform: scale(1.1); }
+
+/* Tên sản phẩm */
+.product-name { font-size: 1rem; transition: color 0.2s; }
+.product-name:hover { color: #0d6efd !important; }
+
+/* Tùy chỉnh nút trong fragment _actions (nếu có class btn) */
+.product-card .btn {
+    border-radius: 50px;
+    font-weight: 500;
+}
+</style>

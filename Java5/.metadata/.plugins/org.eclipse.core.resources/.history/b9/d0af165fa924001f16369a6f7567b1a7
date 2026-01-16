@@ -1,0 +1,7 @@
+package com.poly.service;
+
+public class Snippet {
+	@Autowired
+		AuthInterceptor auth;
+}
+

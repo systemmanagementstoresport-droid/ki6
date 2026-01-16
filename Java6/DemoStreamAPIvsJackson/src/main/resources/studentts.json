@@ -1,0 +1,13 @@
+{
+	"name": "Vũ Phương Nam",
+	"gender": true,
+	"marks": 9.5,
+	"contact": {
+		"email": "namvp@gmail.com",
+		"phone": "0987654245"
+	},
+	"subject": [
+		"WEb2024",
+		"COM1018"
+	]
+}

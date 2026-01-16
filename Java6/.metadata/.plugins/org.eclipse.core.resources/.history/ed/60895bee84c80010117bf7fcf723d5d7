@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>Java 6 Store Administration</title>
+
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
+	
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+			background: #ecf0f1;
+			min-height: 100vh;
+			display: flex;
+			flex-direction: column;
+		}
+
+		body.container {
+			max-width: 100%;
+			padding: 0;
+			margin: 0;
+		}
+
+		/* SIDEBAR LAYOUT */
+		.admin-wrapper {
+			display: flex;
+			min-height: 100vh;
+		}
+
+		/* LEFT SIDEBAR */
+		.sidebar {
+			width: 260px;
+			background: #34495e;
+			box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+			position: fixed;
+			height: 100vh;
+			overflow-y: auto;
+			z-index: 1000;
+		}
+
+		.sidebar-brand {
+			padding: 25px 20px;
+			background: #2c3e50;
+			border-bottom: 1px solid rgba(255,255,255,0.1);
+		}
+
+		.sidebar-brand h2 {
+			color: white;
+			font-size: 20px;
+			font-weight: 600;
+			margin: 0;
+			display: flex;
+			align-items: center;
+			gap: 10px;
+		}
+
+		.sidebar-brand h2:before {
+			content: "🏪";
+			font-size: 24px;
+		}
+
+		/* MAIN CONTENT AREA */
+		.main-content {
+			margin-left: 260px;
+			flex: 1;
+			display: flex;
+			flex-direction: column;
+			width: calc(100% - 260px);
+		}
+
+		/* HEADER */
+		header.row {
+			margin: 0;
+			background: white;
+			border-bottom: 1px solid #dce4ec;
+			box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+			padding: 20px 30px;
+		}
+
+		header .alert {
+			background: transparent;
+			border: none;
+			margin: 0;
+			padding: 0;
+		}
+
+		header h2 {
+			margin: 0;
+			color: #2c3e50;
+			font-size: 24px;
+			font-weight: 600;
+			letter-spacing: -0.5px;
+		}
+
+		/* MENU ROW */
+		.row {
+			margin: 0;
+		}
+
+		/* MAIN CONTENT */
+		main {
+			flex: 1;
+			padding: 30px;
+			background: #ecf0f1;
+		}
+
+		main .ng-view {
+			background: white;
+			padding: 30px;
+			border-radius: 8px;
+			box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+			min-height: 600px;
+			margin: 0;
+		}
+
+		/* FOOTER */
+		footer {
+			background: white;
+			border-top: 1px solid #dce4ec;
+			margin-top: auto;
+		}
+
+		footer .panel {
+			background: transparent;
+			border: none;
+			box-shadow: none;
+			margin: 0;
+		}
+
+		footer .panel-body {
+			padding: 20px 30px;
+			background: transparent;
+		}
+
+		footer h3 {
+			margin: 0;
+			font-size: 13px;
+			font-weight: 400;
+			color: #7f8c8d;
+		}
+
+		/* UTILITY CLASSES */
+		.text-center {
+			text-align: center;
+		}
+
+		/* SCROLLBAR */
+		.sidebar::-webkit-scrollbar {
+			width: 6px;
+		}
+
+		.sidebar::-webkit-scrollbar-track {
+			background: #2c3e50;
+		}
+
+		.sidebar::-webkit-scrollbar-thumb {
+			background: #7f8c8d;
+			border-radius: 3px;
+		}
+
+		.sidebar::-webkit-scrollbar-thumb:hover {
+			background: #95a5a6;
+		}
+
+		::-webkit-scrollbar {
+			width: 10px;
+			height: 10px;
+		}
+
+		::-webkit-scrollbar-track {
+			background: #f1f1f1;
+		}
+
+		::-webkit-scrollbar-thumb {
+			background: #bdc3c7;
+			border-radius: 5px;
+		}
+
+		::-webkit-scrollbar-thumb:hover {
+			background: #95a5a6;
+		}
+
+		/* RESPONSIVE */
+		@media (max-width: 768px) {
+			.sidebar {
+				width: 100%;
+				height: auto;
+				position: relative;
+			}
+
+			.main-content {
+				margin-left: 0;
+				width: 100%;
+			}
+
+			header.row {
+				padding: 15px 20px;
+			}
+
+			header h2 {
+				font-size: 20px;
+			}
+
+			main {
+				padding: 15px;
+			}
+
+			main .ng-view {
+				padding: 20px;
+				min-height: 400px;
+			}
+
+			footer .panel-body {
+				padding: 15px 20px;
+			}
+
+			footer h3 {
+				font-size: 12px;
+			}
+		}
+
+		/* TRANSITIONS */
+		main .ng-view {
+			animation: fadeIn 0.3s ease;
+		}
+
+		@keyframes fadeIn {
+			from {
+				opacity: 0;
+				transform: translateY(10px);
+			}
+			to {
+				opacity: 1;
+				transform: translateY(0);
+			}
+		}
+
+		/* CARD STYLE FOR CONTENT */
+		.content-card {
+			background: white;
+			border-radius: 8px;
+			box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+			padding: 25px;
+			margin-bottom: 20px;
+		}
+
+		/* BREADCRUMB STYLE */
+		.breadcrumb-area {
+			background: #f8f9fa;
+			padding: 15px 0;
+			margin: -30px -30px 30px -30px;
+			border-bottom: 1px solid #e9ecef;
+		}
+	</style>
+</head>
+<body class="container" ng-app="app">
+	<div class="admin-wrapper">
+		<!-- SIDEBAR -->
+		<aside class="sidebar">
+			<div class="sidebar-brand">
+				<h2>Admin Panel</h2>
+			</div>
+			<div ng-include="'/assets/admin/_menu.html'"></div>
+		</aside>
+
+		<!-- MAIN CONTENT -->
+		<div class="main-content">
+			<header class="row">
+				<h2 class="alert alert-success">Website Administration</h2>
+			</header>
+			
+			<main>
+				<div class="ng-view"></div>
+			</main>
+			
+			<footer>
+				<div class="panel panel-default">
+					<div class="panel-body text-center">
+						<h3>FPT Polytechnic &copy; 2021. All rights reserved.</h3>
+					</div>
+				</div>
+			</footer>
+		</div>
+	</div>
+
+	<!-- User-defined Scripts -->
+	<script src="/assets/admin/js/admin-app.js"></script>
+	<script src="/assets/admin/js/product-ctrl.js"></script>
+	<script src="/assets/admin/js/authority-ctrl.js"></script>
+</body>
+</html>

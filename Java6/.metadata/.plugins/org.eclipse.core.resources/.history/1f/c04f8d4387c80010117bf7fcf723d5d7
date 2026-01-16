@@ -1,0 +1,27 @@
+<ul class="nav nav-sidebar">
+    <li >
+        <a  href="/">
+            <span class="glyphicon glyphicon-home"></span> Dashboard
+        </a>
+    </li>
+    <li ng-class="{'active': $route.current.activeTab == 'product'}">
+        <a href="#!/product">
+            <span class="glyphicon glyphicon-tag"></span> Quản Lý Sản Phẩm
+        </a>
+    </li>
+    <li ng-class="{'active': $route.current.activeTab == 'category'}">
+        <a href="#!/category">
+            <span class="glyphicon glyphicon-list-alt"></span> Quản Lý Danh Mục
+        </a>
+    </li>
+    <li ng-class="{'active': $route.current.activeTab == 'category'}">
+        <a href="#!authorize">
+            <span class="glyphicon glyphicon-list-alt"></span>Phân quyền
+        </a>
+    </li>
+      <li ng-class="{'active': $route.current.activeTab == 'category'}">
+        <a href="/security/logoff">
+            <span class="glyphicon glyphicon-list-alt"></span>  Đăng xuất
+        </a>
+    </li>
+    </ul>

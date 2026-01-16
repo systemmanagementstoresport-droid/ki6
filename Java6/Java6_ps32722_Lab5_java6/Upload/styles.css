@@ -1,0 +1,41 @@
+/* styles.css */
+
+body {
+    background-color: #f8f9fa; /* Nền sáng hơn để hình ảnh nổi bật */
+    color: #212529; /* Màu chữ tối hơn để dễ đọc */
+}
+
+.container {
+    background-color: #ffffff; /* Nền trắng cho container */
+    border-radius: 8px; /* Bo góc mềm mại cho container */
+    padding: 20px; /* Padding cho container */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); /* Bóng đổ nhẹ cho container */
+}
+
+h3 {
+    color: #007bff; /* Màu chữ tiêu đề */
+    margin-bottom: 20px; /* Khoảng cách dưới tiêu đề */
+}
+
+.form-control {
+    border-radius: 0.375rem; /* Bo góc cho input file */
+    border: 1px solid #ced4da; /* Viền nhẹ cho input file */
+}
+
+.img-wrapper {
+    display: inline-block; /* Đặt hình ảnh theo hàng ngang */
+    margin-bottom: 15px; /* Khoảng cách dưới hình ảnh */
+}
+
+.img-thumbnail {
+    border-radius: 8px; /* Bo góc cho hình ảnh */
+    border: 1px solid #dee2e6; /* Viền nhẹ cho hình ảnh */
+    width: 100px; /* Kích thước chiều rộng của hình ảnh */
+    height: 100px; /* Kích thước chiều cao của hình ảnh */
+    object-fit: cover; /* Cắt hình ảnh để giữ tỷ lệ */
+    transition: transform 0.2s; /* Hiệu ứng chuyển động nhẹ khi di chuột qua */
+}
+
+.img-thumbnail:hover {
+    transform: scale(1.1); /* Phóng to hình ảnh khi di chuột qua */
+}

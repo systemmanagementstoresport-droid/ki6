@@ -1,0 +1,44 @@
+app = angular.module("app", ["ngRoute"]);
+
+app.run(function($http, $rootScope){
+    $http.get(`/rest/security/authentication`).then(resp => {
+    	if(resp.data){
+    		$auth = $rootScope.$auth = resp.data;
+        	$http.defaults.headers.common["Authorization"] = $auth.token;
+    	}
+    });
+	$scope.loadUserInfo = function() {
+	       $http.get('/rest/accounts/username') // Thay bằng endpoint thực tế của bạn
+	           .then(function(response) {
+	               // 2. Lưu thông tin người dùng vào scope
+	               $scope.currentUser = response.data;
+	           })
+	           .catch(function(error) {
+	               console.error("Lỗi khi lấy thông tin người dùng:", error);
+	               // Gán giá trị mặc định nếu thất bại
+	               $scope.currentUser = { fullName: 'Guest', username: 'guest' };
+	           });
+	   };
+
+	   // Tải thông tin ngay khi Controller được khởi tạo
+	   $scope.loadUserInfo();
+})
+
+app.config(function ($routeProvider) {
+  $routeProvider
+    .when("/product", {
+      templateUrl: "/assets/admin/product/index.html",
+      controller: "product-ctrl"
+    })
+    .when("/authorize", {
+      templateUrl: "/assets/admin/authority/index.html",
+      controller: "authority-ctrl"
+    })
+    .when("/unauthorized", {
+      templateUrl: "/assets/admin/authority/unauthorized.html",
+      controller: "authority-ctrl"
+    })
+    .otherwise({
+      template: "<h1 class='text-center'>FPT Polytechnic Administration</h1>"
+    });
+});

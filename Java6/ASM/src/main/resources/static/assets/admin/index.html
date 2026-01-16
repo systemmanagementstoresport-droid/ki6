@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta charset="utf-8">
+	<title>Java 6 Store Administation</title>
+	
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
+	<link href="/assets/css/shopping-cart-app.css" rel="stylesheet"/>
+	
+</head>
+<body class="container" ng-app="app">
+	 <header class="header">
+        <img src="/assets/images/28f334fbe8ff126793ae5f365cc56430.jpg" class="imglogo" alt="Logo" />
+        <h1 class="header-title">BARN CANDLE SHOP</h1>
+				<div th:replace="~{/layout/_cart-info}"></div>
+            <i class="bi bi-basket"></i>
+        </div>
+    </header>
+	<div class="row">
+		<div ng-include="'/assets/admin/_menu.html'"></div>
+	</div>
+	<main>
+		<p class="ng-view" />
+	</main>
+	<footer>
+		<div class="panel panel-default">
+			<div class="panel-body text-center">
+				<h3>FPT Polytechnic &copy; 2021. All rights reserved.</h3>
+			</div>
+		</div>
+	</footer>
+	<!-- User-defined Scripts -->
+	<script src="/assets/admin/js/admin-app.js"></script>
+	<script src="/assets/admin/js/product-ctrl.js"></script>
+	<script src="/assets/admin/js/authority-ctrl.js"></script>
+</body>
+</html>

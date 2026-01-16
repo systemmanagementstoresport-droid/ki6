@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy element &apos;inventory-by-category.jsp&apos; to &apos;user&apos;&#x0D;&#x0A;- Original project: &apos;PS32722_Lab5_lab6&apos;&#x0D;&#x0A;- Destination element: &apos;user&apos;&#x0D;&#x0A;- Original element: &apos;inventory-by-category.jsp&apos;" description="Copy file" element1="src/main/webapp/WEB-INF/views/report/inventory-by-category.jsp" files="1" flags="589830" folders="0" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyResources" stamp="1717945670291" target="/ASM_Spring/src/main/webapp/WEB-INF/user" units="0" version="1.0"/>
+</session>

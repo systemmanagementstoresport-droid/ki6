@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:fragment="dynamic(main)">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Java 6 Store</title>
+
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+
+	<!--User-defined Scripts-->
+	<link th:href="@{/assets/css/shopping-cart-app.css}" rel="stylesheet"/>
+	<script th:src="@{/assets/js/shopping-cart-app.js}"></script>
+
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		body {
+			font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+			background-color: #f8f9fa;
+			color: #333;
+		}
+
+		.wrapper {
+			min-height: 100vh;
+			display: flex;
+			flex-direction: column;
+		}
+
+		/* HEADER */
+		header {
+			background: white;
+			box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+			padding: 25px 0;
+			border-bottom: 1px solid #e5e5e5;
+		}
+
+		header .container {
+			max-width: 1200px;
+			margin: 0 auto;
+			padding: 0 20px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+		}
+
+		header h1 {
+			font-size: 28px;
+			font-weight: 700;
+			color: #2c3e50;
+			letter-spacing: -0.5px;
+			margin: 0;
+		}
+
+		header .logo-icon {
+			width: 40px;
+			height: 40px;
+			background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+			border-radius: 8px;
+			display: flex;
+			align-items: center;
+			justify-content: center;
+			color: white;
+			font-weight: bold;
+			font-size: 20px;
+			margin-right: 15px;
+		}
+
+		/* NAVIGATION */
+		nav.navbar {
+			background: white;
+			box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+			padding: 0;
+			border-bottom: 1px solid #f0f0f0;
+			position: sticky;
+			top: 0;
+			z-index: 100;
+		}
+
+		nav.navbar .container {
+			max-width: 1200px;
+			margin: 0 auto;
+			padding: 0 20px;
+			display: flex;
+			align-items: center;
+			height: 60px;
+		}
+
+		nav .nav-menu {
+			display: flex;
+			list-style: none;
+			gap: 0;
+		}
+
+		nav .nav-menu li {
+			height: 100%;
+			display: flex;
+			align-items: center;
+		}
+
+		nav .nav-menu a {
+			color: #555;
+			text-decoration: none;
+			padding: 0 22px;
+			height: 100%;
+			display: flex;
+			align-items: center;
+			font-weight: 500;
+			font-size: 14px;
+			transition: all 0.3s ease;
+			position: relative;
+		}
+
+		nav .nav-menu a::after {
+			content: '';
+			position: absolute;
+			bottom: 0;
+			left: 0;
+			width: 0;
+			height: 3px;
+			background: #667eea;
+			transition: width 0.3s ease;
+		}
+
+		nav .nav-menu a:hover {
+			color: #667eea;
+		}
+
+		nav .nav-menu a:hover::after {
+			width: 100%;
+		}
+
+		nav .nav-right {
+			margin-left: auto;
+		}
+
+		/* MAIN CONTAINER */
+		.main-container {
+			max-width: 1200px;
+			margin: 0 auto;
+			padding: 30px 20px;
+			width: 100%;
+			flex: 1;
+		}
+
+		.content-wrapper {
+			display: grid;
+			grid-template-columns: 1fr 320px;
+			gap: 30px;
+		}
+
+		/* ARTICLE */
+		article {
+			background: white;
+			border-radius: 12px;
+			box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+			padding: 30px;
+		}
+
+		/* ASIDE SIDEBAR */
+		aside {
+			display: flex;
+			flex-direction: column;
+			gap: 20px;
+		}
+
+		.sidebar-card {
+			background: white;
+			border-radius: 12px;
+			box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+			padding: 20px;
+		}
+
+		.sidebar-card h3 {
+			font-size: 16px;
+			font-weight: 600;
+			margin-bottom: 15px;
+			color: #2c3e50;
+			padding-bottom: 12px;
+			border-bottom: 2px solid #f0f0f0;
+		}
+
+		/* FOOTER */
+		footer {
+			background: #2c3e50;
+			color: white;
+			padding: 40px 20px;
+			margin-top: auto;
+		}
+
+		footer .container {
+			max-width: 1200px;
+			margin: 0 auto;
+			text-align: center;
+		}
+
+		footer h4 {
+			font-size: 14px;
+			font-weight: 500;
+			letter-spacing: 0.5px;
+			opacity: 0.9;
+		}
+
+		/* RESPONSIVE */
+		@media (max-width: 768px) {
+			header .container {
+				flex-direction: column;
+				gap: 15px;
+			}
+
+			.content-wrapper {
+				grid-template-columns: 1fr;
+			}
+
+			nav .nav-menu {
+				flex-wrap: wrap;
+				gap: 5px;
+			}
+
+			nav .nav-menu a {
+				padding: 0 15px;
+				font-size: 13px;
+			}
+
+			article {
+				padding: 20px;
+			}
+
+			header h1 {
+				font-size: 24px;
+			}
+		}
+
+		@media (max-width: 480px) {
+			nav .nav-right {
+				display: none;
+			}
+
+			.main-container {
+				padding: 20px 15px;
+			}
+
+			article {
+				padding: 15px;
+			}
+		}
+	</style>
+</head>
+<body class="__ng-app__" ng-app="app" ng-controller="cart-ctrl">
+	<div class="wrapper">
+		<!-- HEADER -->
+		<header>
+			<div class="container">
+				<div style="display: flex; align-items: center;">
+					<div class="logo-icon">J6</div>
+					<h1>Java 6 Store</h1>
+				</div>
+			</div>
+		</header>
+
+		<!-- NAVIGATION -->
+		<nav class="navbar">
+			<div class="container">
+				<ul class="nav-menu">
+					<li><a th:href="@{/}">Home</a></li>
+					<li th:if="${#request.remoteUser}"><a th:href="@{/security/logoff}">Sign Out</a></li>
+					<li th:if="${#request.remoteUser}"><a th:href="@{/order/list}">Your Orders</a></li>
+					<li th:if="${#request.remoteUser and (#request.isUserInRole('DIRE') or #request.isUserInRole('STAF'))}">
+						<a th:href="@{/admin/home/index}">Administration</a>
+					</li>
+					<li th:unless="${#request.remoteUser}"><a th:href="@{/security/login/form}">Sign In</a></li>
+				</ul>
+				<ul class="nav-menu nav-right" th:if="${#request.remoteUser}">
+					<li><a href="#">Welcome {{$auth.user.fullname}}</a></li>
+				</ul>
+			</div>
+		</nav>
+
+		<!-- MAIN CONTENT -->
+		<div class="main-container">
+			<div class="content-wrapper">
+				<!-- ARTICLE -->
+				<article>
+					<main th:insert="${main}"></main>
+				</article>
+
+				<!-- SIDEBAR -->
+				<aside>
+					<div class="sidebar-card" th:replace="~{/layout/_cart-info}"></div>
+					<div class="sidebar-card" th:replace="~{/layout/_category}"></div>
+				</aside>
+			</div>
+		</div>
+
+		<!-- FOOTER -->
+		<footer>
+			<div class="container">
+				<h4>&copy; 2021 by FPT Polytechnic. All rights reserved.</h4>
+			</div>
+		</footer>
+	</div>
+
+	<script th:src="@{/assets/js/shopping-cart-ctrl.js}"></script>
+</body>
+</html>

@@ -1,0 +1,59 @@
+<div class="cart-container">
+    <a href="/cart/view" class="cart-link">
+        <i class="fa-solid fa-bag-shopping cart-icon"></i>
+        <div class="cart-text">Giỏ hàng</div>
+    </a>
+    
+    <span class="cart-badge" th:if="${cart.count > 0}">
+        <th:block th:text="${cart.count > 99 ? '99+' : cart.count}">1</th:block>
+    </span>
+</div>
+<style>
+/* 1. Container chính */
+.cart-container {
+    position: relative; /* Quan trọng: Làm mốc để badge định vị theo */
+    display: inline-flex; /* Hoặc inline-block tùy bố cục */
+    flex-direction: column; /* Xếp icon và chữ theo chiều dọc */
+    align-items: center;    /* Canh giữa theo chiều ngang */
+    padding: 5px;           /* Khoảng cách đệm */
+    color: #333;            /* Màu chữ/icon mặc định */
+    text-decoration: none;  /* Bỏ gạch chân link */
+}
+
+/* 2. Icon Giỏ hàng */
+.cart-icon {
+    font-size: 24px; /* Kích thước icon (Điều chỉnh cho vừa mắt) */
+    margin-bottom: 2px;
+}
+
+/* 3. Chữ "Giỏ hàng" */
+.cart-text {
+    font-size: 12px;
+}
+
+/* 4. Badge số lượng (Hình tròn đỏ) */
+.cart-badge {
+    position: absolute; /* Tách khỏi luồng văn bản để nằm đè lên */
+    
+    /* VỊ TRÍ: Điều chỉnh 2 giá trị này để badge nằm đúng góc bạn muốn */
+    top: -5px;    /* Dịch lên trên so với mép trên của container */
+    right: -8px;  /* Dịch sang phải so với mép phải của container */
+    
+    /* GIAO DIỆN */
+    background-color: red; /* Nền màu đỏ */
+    color: white;          /* Chữ màu trắng */
+    border-radius: 50%;    /* Bo tròn hoàn toàn thành hình tròn */
+    
+    /* KÍCH THƯỚC & CANH GIỮA */
+    min-width: 18px;       /* Chiều rộng tối thiểu để chứa số có 2 chữ số */
+    height: 18px;          /* Chiều cao cố định */
+    display: flex;         /* Dùng flex để canh giữa số bên trong */
+    align-items: center;
+    justify-content: center;
+    
+    font-size: 11px;       /* Cỡ chữ số */
+    font-weight: bold;     /* In đậm số */
+    padding: 2px;          /* Đệm nhẹ nếu số lượng là "99+" */
+    border: 1px solid #fff; /* (Tùy chọn) Thêm viền trắng mỏng để tách biệt với nền */
+}
+</style>

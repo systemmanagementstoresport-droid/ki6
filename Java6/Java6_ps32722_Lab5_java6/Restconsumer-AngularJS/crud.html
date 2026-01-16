@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <title>Su dung restapi voi angular</title>
+	<meta charset="UTF-8">
+	<meta http-equiv="X-UA-Compatible" content="IE=edge">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/angular.js/1.7.9/angular.min.js"></script>
+  <script src="/crud.js"></script>
+</head>
+
+<body ng-app="myApp" style="background-color: #222527; padding: 50px;">
+    <div class="container" ng-controller="ctrl">
+        <h3 class="text-light">RESTful API với AngularJS và Firebase</h3>
+
+        <div class="form" style="width: 500px;">
+            <div class="mb-3">
+                <label for="email" class="form-label">Địa chỉ Email</label>
+                <input type="email" class="form-control" id="email" placeholder="Địa chỉ Email" ng-model="form.email">
+            </div>
+            <div class="mb-3">
+                <label for="fullname" class="form-label">Họ tên</label>
+                <input type="text" class="form-control" id="fullname" placeholder="Họ tên" ng-model="form.fullname">
+            </div>
+            <div class="mb-3">
+                <label for="marks" class="form-label">Điểm</label>
+                <input type="text" class="form-control" id="marks" placeholder="Điểm" ng-model="form.marks">
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" ng-model="form.gender" type="radio" name="genderRadios" id="genderMale" ng-value="true">
+                <label class="form-check-label text-light" for="genderMale">
+                    Nam
+                </label>
+            </div>
+            <div class="form-check">
+                <input class="form-check-input" ng-model="form.gender" type="radio" name="genderRadios" id="genderFemale" ng-value="false">
+                <label class="form-check-label text-light" for="genderFemale">
+                    Nữ
+                </label>
+            </div>
+            <select class="form-select form-select-sm mt-3" ng-model="form.country">
+                <option value="VN">Việt Nam</option>
+                <option value="US">Hoa Kỳ</option>
+                <option value="TL">Thái Lan</option>
+                <option value="Chin">Trung Quốc</option>
+            </select>
+            <button type="submit" class="btn btn-primary mt-3" ng-click="create()">Tạo</button>
+            <button type="submit" class="btn btn-success mt-3" ng-click="update()">Cập nhật</button>
+            <button type="submit" class="btn btn-danger mt-3" ng-click="delete(form.email)">Xóa</button>
+            <button type="submit" class="btn btn-warning mt-3" ng-click="reset()">Đặt lại</button>
+        </div>
+
+        <div class="table-responsive mt-5">
+            <table class="table table-dark table-bordered">
+                <thead>
+                    <tr>
+                        <th scope="col">Email</th>
+                        <th scope="col">Họ tên</th>
+                        <th scope="col">Điểm</th>
+                        <th scope="col">Giới tính</th>
+                        <th scope="col">Quốc gia</th>
+                        <th scope="col">Hành động</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr ng-repeat="s in items">
+                        <td>{{s.email}}</td>
+                        <td>{{s.fullname}}</td>
+                        <td>{{s.marks}}</td>
+                        <td>{{s.gender ? 'Nam' : 'Nữ'}}</td>
+                        <td>{{s.country}}</td>
+                        <td>
+                            <a href="" ng-click="edit(s.email)">Sửa</a>
+                            <a href="" ng-click="delete(s.email)">Xóa</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+<script>
+    let host = "http://localhost:8080/rest";
+const app = angular.module("myApp", []);
+app.controller("ctrl", function ($scope, $http) {
+    $scope.form = {};
+    $scope.items = [];
+
+    $scope.reset = function () {
+       
+        $scope.form = { gender: true, country: "VN" };
+    };
+
+    $scope.load_all = function () {
+        var url = `${host}/students`;
+        $http.get(url).then(res => {
+            $scope.items = res.data;
+            console.log("success", res);
+        }).catch(error => {
+            console.log("error", error);
+        });
+    };
+
+    $scope.edit = function (email) {
+        var url = `${host}/students/${email}`;
+        $http.get(url).then(res => {
+            $scope.form = res.data;
+            console.log("success", res);
+            
+        }).catch(error => {
+            console.log("error", error);+
+        });
+    };
+
+    $scope.create = function () {
+        var url = `${host}/students`;
+        var item = angular.copy($scope.form);
+        $http.post(url, item).then(res => {
+            // Thêm item vào đầu mảng items
+            $scope.items.unshift(item); // unshift() thêm phần tử vào đầu mảng
+            $scope.reset();
+            console.log("success", res);
+            alert("Thêm mới thành công",res)
+        }).catch(error => {
+            console.log("error", error);
+            alert("Thêm mới thất bại",res)
+        });
+    };
+    
+
+    $scope.update = function () {
+        var item = angular.copy($scope.form);
+        var url = `${host}/students/${$scope.form.email}`;
+        $http.put(url, item).then(res => {
+            var index = $scope.items.findIndex(item => item.email == $scope.form.email);
+            $scope.items[index] = res.data;
+            console.log("success", res);
+            alert("Cập nhật thành công",res)
+        }).catch(error => {
+            console.log("error", error);
+            alert("Cập nhật thất bại",res)
+        });
+    };
+
+    $scope.delete = function (email) {
+        var url = `${host}/students/${email}`;
+        $http.delete(url).then(res => {
+            var index = $scope.items.findIndex(item => item.email == email);
+            $scope.items.splice(index, 1);
+            console.log("success", res);
+            alert("Xóa thành công",res)
+        }).catch(error => {
+            console.log("error", error);
+            alert("Xóa thất bại",res)
+        });
+    };
+
+    $scope.load_all();
+});
+
+</script>
+
+</html>

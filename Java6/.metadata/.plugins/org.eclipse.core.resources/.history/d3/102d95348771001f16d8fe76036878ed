@@ -1,0 +1,43 @@
+package com.fpoly.ps32722_internship.controller;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+
+import com.fpoly.ps32722_internship.dao.DeveloperRepository;
+import com.fpoly.ps32722_internship.entity.Developer;
+import com.fpoly.ps32722_internship.service.DeveloperService;
+
+import java.util.List;
+
+@Controller
+@RequestMapping("/developers")
+public class DeveloperController {
+
+    @Autowired
+    private DeveloperService developerService;
+
+    // Hiển thị danh sách lập trình viên
+    @GetMapping
+    public String listDevelopers(Model model) {
+        List<Developer> developers = developerService.getAllDevelopers();
+        model.addAttribute("developer", developers);
+        return "developer"; // Tên view (HTML) sẽ được hiển thị
+    }
+
+    // Thêm lập trình viên mới
+    @PostMapping("/create")
+    public String createDeveloper(@ModelAttribute Developer developer) {
+        developerService.saveDeveloper(developer);
+        return "redirect:/developer"; // Chuyển hướng về danh sách lập trình viên
+    }
+
+    // Xóa lập trình viên
+    @PostMapping("/delete/{id}")
+    public String deleteDeveloper(@PathVariable Long id) {
+        developerService.deleteDeveloper(id);
+        return "redirect:/developers"; // Chuyển hướng về danh sách lập trình viên
+    }
+}
+

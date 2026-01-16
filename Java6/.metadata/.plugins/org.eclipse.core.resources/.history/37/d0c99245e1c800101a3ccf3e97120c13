@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Category List</title>
+
+<!-- Giữ nguyên toàn bộ CSS đẹp như Product -->
+<style>
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+	padding: 20px;
+	background: #f8fafc;
+}
+
+.panel {
+	background: white;
+	border-radius: 12px;
+	border: 1px solid #e2e8f0;
+	box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+	overflow: hidden;
+	margin: 0 auto;
+	max-width: 100%;
+}
+
+.panel-heading {
+	padding: 20px 25px;
+	background: linear-gradient(135deg, #3b82f6 0%, #8b5cf6 100%);
+	color: white;
+	font-size: 18px;
+	font-weight: 700;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.panel-heading:before {
+	content: "📂";
+	font-size: 24px;
+}
+
+.table-responsive {
+	overflow-x: auto;
+}
+
+.table {
+	width: 100%;
+	border-collapse: collapse;
+}
+
+thead {
+	background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+	border-bottom: 2px solid #e2e8f0;
+}
+
+thead th {
+	padding: 15px;
+	font-size: 12px;
+	font-weight: 700;
+	text-transform: uppercase;
+	color: #475569;
+	white-space: nowrap;
+}
+
+tbody td {
+	padding: 12px 15px;
+	border-bottom: 1px solid #f1f5f9;
+	font-size: 14px;
+	color: #334155;
+}
+
+tbody tr:hover {
+	background: #f8fafc;
+}
+
+tbody td img {
+	width: 70px;
+	height: 70px;
+	object-fit: cover;
+	border-radius: 8px;
+	border: 2px solid #e2e8f0;
+	transition: .3s;
+}
+
+tbody td img:hover {
+	transform: scale(1.4);
+	z-index: 10;
+	position: relative;
+}
+
+.btn {
+	padding: 8px 14px;
+	border-radius: 6px;
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	border: none;
+}
+
+.btn-warning {
+	background: #f59e0b;
+	color: #fff;
+}
+
+.btn-danger {
+	background: #ef4444;
+	color: #fff;
+}
+
+.panel-footer {
+	padding: 20px;
+	background: #f8fafc;
+	display: flex;
+	justify-content: center;
+	gap: 10px;
+	border-top: 1px solid #e2e8f0;
+}
+</style>
+</head>
+
+<body>
+
+	<div class="panel panel-default" ng-if="categories">
+		<div class="panel-heading">Category List</div>
+
+		<div class="table-responsive">
+			<table class="table table-condensed">
+				<thead class="text-center">
+					<tr>
+						<th>ID</th>
+						<th>Name</th>
+						<th>Created At</th>
+						<th>Updated At</th>
+						<th >Actions</th>
+					</tr>
+				</thead>
+
+				<tbody>
+					<tr ng-repeat="item in pager.items">
+						<td><strong>{{item.id}}</strong></td>
+						<td>{{item.name}}</td>
+						<td>{{item.createdAt | date:'dd/MM/yyyy HH:mm'}}</td>
+						<td>{{item.updatedAt | date:'dd/MM/yyyy HH:mm'}}</td>
+
+						<td>
+							<div style="display: flex; gap: 6px; justify-content: center;">
+								<a ng-click="edit(item)" href=""
+									style="background: #f0ad4e; color: white; padding: 4px 8px; border-radius: 4px; font-size: 14px; text-decoration: none;">✏️</a>
+
+								<a ng-click="delete(item)" href=""
+									style="background: #d9534f; color: white; padding: 4px 8px; border-radius: 4px; font-size: 14px; text-decoration: none;">🗑️</a>
+							</div>
+						</td>
+					</tr>
+				</tbody>
+			</table>
+		</div>
+
+		<!-- PAGINATION -->
+		<div class="panel-footer text-center">
+			<button ng-click="pager.first()" class="btn btn-danger">⏮️</button>
+			<button ng-click="pager.prev()" class="btn btn-warning">◀️</button>
+			<button class="btn btn-primary">{{pager.page + 1}} /
+				{{pager.count}}</button>
+			<button ng-click="pager.next()" class="btn btn-warning">▶️</button>
+			<button ng-click="pager.last()" class="btn btn-danger">⏭️</button>
+		</div>
+	</div>
+
+</body>
+</html>

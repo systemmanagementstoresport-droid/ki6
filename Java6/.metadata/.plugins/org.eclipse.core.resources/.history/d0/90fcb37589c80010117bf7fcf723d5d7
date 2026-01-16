@@ -1,0 +1,18 @@
+package poly.store.service;
+
+import java.util.List;
+import java.util.Optional;
+
+import poly.store.entity.Category;
+
+public interface CategoryService {
+	List<Category> findAll();
+
+	Optional<Category> findById(Integer id);
+
+	Category create(Category category);
+
+	Category update(Category category);
+
+	void delete(Integer id);
+}

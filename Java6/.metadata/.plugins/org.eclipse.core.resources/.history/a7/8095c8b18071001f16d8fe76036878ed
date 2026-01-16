@@ -1,0 +1,23 @@
+package com.poly.model;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.ManyToOne;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
+
+@Entity
+@AllArgsConstructor
+@NoArgsConstructor
+public class Developer {
+    @Id
+    Integer id;
+    Integer allowance;
+    String full_name;
+    Integer salary;
+    
+    @ManyToOne
+    private Positions position; // Thay thế possition_id bằng đối tượng Positions
+    
+}
+

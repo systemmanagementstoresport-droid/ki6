@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Order Detail</title>
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/5.3.0/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-4">
+        <h1>Order Details</h1>
+
+        <div class="panel panel-primary">
+            <div class="panel-heading">
+                <h2>Order Information</h2>
+            </div>
+            <div class="panel-body">
+                <p><strong>Order Number:</strong> [[${order.id}]]</p>
+                <p><strong>Purchaser:</strong> [[${order.account.username}]]</p>
+                <p><strong>Order Date:</strong> [[${#dates.format(order.createDate, 'dd-MM-yyyy')}]]</p>
+                <p><strong>Shipping Address:</strong> [[${order.address}]]</p>
+            </div>
+        </div>
+
+        <div class="panel panel-primary mt-4">
+            <div class="panel-heading">
+                <h2>Order Items</h2>
+            </div>
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Product Image</th>
+                        <th>Product Name</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="detail : ${order.orderDetails}">
+                        <td>
+                            <img th:src="@{|/assets/images/${detail.product.image}|}" alt="Product Image" width="80">
+                        </td>
+                        <td>[[${detail.product.name}]]</td>
+                        <td>$[[${detail.price}]]</td>
+                        <td>[[${detail.quantity}]]</td>
+                        <td>$[[${detail.price * detail.quantity}]]</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/2.11.6/umd/popper.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/5.3.0/js/bootstrap.min.js"></script>
+</body>
+</html>

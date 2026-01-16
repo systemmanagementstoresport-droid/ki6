@@ -1,0 +1,7 @@
+INDEX VERSION 1.134
+D:\Ki6\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\2977725912.index
+\PS32722_java5final_de3\src\main\java
+D:\Ki6\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\3060174622.index
+\Ps32722_Phuongnam_Lab1\src\main\java
+D:\Ki6\.metadata\.plugins\org.eclipse.jst.jsp.core\jspsearch\3101383072.index
+\ps01235_java5\src\main\java

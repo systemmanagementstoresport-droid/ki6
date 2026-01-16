@@ -1,0 +1,125 @@
+<div xmlns:th="http://www.thymeleaf.org">
+	<style>
+		* {
+			margin: 0;
+			padding: 0;
+			box-sizing: border-box;
+		}
+
+		nav.navbar {
+			background: white;
+			box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+			padding: 0;
+			border-bottom: 1px solid #e5e5e5;
+		}
+
+		.navbar .container-fluid {
+			padding: 0 40px;
+			display: flex;
+			justify-content: space-between;
+			align-items: center;
+			height: 70px;
+			max-width: 1400px;
+			margin: 0 auto;
+		}
+
+		.nav.navbar-nav {
+			display: flex;
+			list-style: none;
+			gap: 0;
+			align-items: center;
+			margin: 0;
+		}
+
+		.nav.navbar-nav li {
+			position: relative;
+			height: 100%;
+			display: flex;
+			align-items: center;
+		}
+
+		.nav.navbar-nav li a {
+			color: #333;
+			text-decoration: none;
+			padding: 0 25px;
+			display: flex;
+			align-items: center;
+			height: 100%;
+			transition: all 0.3s ease;
+			font-size: 15px;
+			font-weight: 500;
+			letter-spacing: 0.3px;
+			position: relative;
+		}
+
+		.nav.navbar-nav li a::after {
+			content: '';
+			position: absolute;
+			bottom: 0;
+			left: 0;
+			width: 0;
+			height: 3px;
+			background: #333;
+			transition: width 0.3s ease;
+		}
+
+		.nav.navbar-nav li a:hover {
+			color: #666;
+		}
+
+		.nav.navbar-nav li a:hover::after {
+			width: 100%;
+		}
+
+		.nav.navbar-nav.navbar-right {
+			margin-left: auto;
+		}
+
+		.nav.navbar-nav.navbar-right li a {
+			padding: 0 20px;
+			color: #666;
+		}
+
+		.nav.navbar-nav.navbar-right li a::after {
+			background: #666;
+		}
+
+		/* Responsive */
+		@media (max-width: 768px) {
+			.navbar .container-fluid {
+				padding: 0 20px;
+				height: 60px;
+			}
+
+			.nav.navbar-nav li a {
+				padding: 0 15px;
+				font-size: 14px;
+			}
+
+			.nav.navbar-nav.navbar-right {
+				display: none;
+			}
+		}
+	</style>
+
+	<nav class="navbar">
+		<div class="container-fluid">
+			<ul class="nav navbar-nav">
+				<li><a th:href="@{/}">Home</a></li>
+				<th:block th:if="${#request.remoteUser}">
+					<li><a th:href="@{/security/logoff}">Sign Out</a></li>
+					<li><a th:href="@{/order/list}">Your Orders</a></li>
+					<li th:if="${#request.isUserInRole('DIRE') or #request.isUserInRole('STAF')}">
+						<a th:href="@{/admin/home/index}">Administration</a>
+					</li>
+				</th:block>
+				<th:block th:unless="${#request.remoteUser}">
+					<li><a th:href="@{/security/login/form}">Sign In</a></li>
+				</th:block>
+			</ul>
+			<ul th:if="${#request.remoteUser}" class="nav navbar-nav navbar-right">
+				<li><a href="#">Welcome {{$auth.user.fullname}}</a></li>
+			</ul>
+		</div>
+	</nav>
+</div>

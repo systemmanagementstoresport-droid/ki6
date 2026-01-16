@@ -1,0 +1,31 @@
+<div class="panel panel-info">
+    <div class="panel-heading">
+        <h2 class="panel-title">🛠️ QUẢN LÝ SẢN PHẨM</h2>
+    </div>
+    
+    <div class="panel-body" style="padding: 0;">
+        <ul class="nav nav-tabs nav-justified" style="font-variant: small-caps;">
+            <li role="presentation" class="active">
+                <a data-toggle="tab" data-target="#edit" href="" aria-expanded="true">
+                    <span class="glyphicon glyphicon-pencil"></span> **Chỉnh Sửa Sản Phẩm**
+                </a>
+            </li>
+            <li role="presentation">
+                <a data-toggle="tab" data-target="#list" href="" aria-expanded="false">
+                    <span class="glyphicon glyphicon-list"></span> **Danh Sách Sản Phẩm**
+                </a>
+            </li>
+        </ul>
+    </div>
+    
+    <div class="tab-content" style="padding: 15px;">
+        
+        <div id="edit" class="tab-pane fade in active">
+            <div ng-include="'/assets/admin/product/_form.html'"></div>
+        </div>
+        
+        <div id="list" class="tab-pane fade">
+            <div ng-include="'/assets/admin/product/_table.html'"></div>
+        </div>
+    </div>
+</div>

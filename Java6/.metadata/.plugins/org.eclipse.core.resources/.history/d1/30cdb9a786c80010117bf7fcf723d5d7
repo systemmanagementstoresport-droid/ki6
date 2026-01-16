@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi" ng-app>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh Sách Sản Phẩm</title>
+    
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    
+    <style>
+        /* --- GLOBAL & BASE STYLES --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            padding: 20px;
+            background: #f8fafc;
+        }
+
+        /* --- PANEL CONTAINER (Khung chính) --- */
+        .panel {
+            background: white;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08); /* Đổ bóng nổi bật */
+            overflow: hidden;
+            margin: 0 auto;
+            max-width: 100%;
+        }
+
+        /* --- PANEL HEADING (Tiêu đề) --- */
+        .panel-heading {
+            padding: 20px 25px;
+            background: linear-gradient(135deg, #3b82f6 0%, #5a67d8 100%); /* Blue/Indigo Gradient */
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            border-bottom: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .panel-heading:before {
+            content: "📦";
+            font-size: 24px;
+        }
+
+        /* --- TABLE STYLES --- */
+        .table-responsive {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .product-table { /* Class tùy chỉnh cho bảng */
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0;
+        }
+
+        .product-table thead {
+            background: #f1f5f9;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .product-table thead th {
+            padding: 15px 18px;
+            color: #475569;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            border: none;
+            white-space: nowrap;
+            text-align: left;
+        }
+
+        .product-table tbody td {
+            padding: 14px 18px;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 14px;
+            color: #334155;
+            vertical-align: middle;
+        }
+
+        .product-table tbody tr {
+            transition: all 0.2s ease;
+        }
+
+        .product-table tbody tr:hover {
+            background-color: #f8fafc;
+        }
+
+        .product-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        
+        /* --- IMAGE THUMBNAIL --- */
+        .image-thumb {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 6px;
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .image-thumb:hover {
+            transform: scale(2); 
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+            z-index: 10;
+            position: relative;
+            border-color: #3b82f6; 
+        }
+
+        /* --- BADGES & FORMATTING --- */
+        .price {
+            font-weight: 600;
+            color: #059669; /* Green for price */
+            text-align: right;
+        }
+        
+        .category-badge {
+            background: #e0e7ff; /* Light Primary */
+            color: #3730a3;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .badge-yes {
+            background: #d1fae5; /* Light Green */
+            color: #065f46;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .badge-no {
+            background: #fee2e2; /* Light Red */
+            color: #991b1b;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        /* --- ACTION BUTTONS (Edit/Delete) --- */
+        .action-group {
+            display: inline-flex;
+            gap: 4px;
+        }
+
+        .btn {
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-action { 
+            padding: 6px 10px;
+            font-size: 12px;
+            width: 32px;
+            height: 32px;
+        }
+
+        .btn-edit {
+            background: #f59e0b; /* Yellow */
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: #d97706;
+            transform: translateY(-1px);
+        }
+
+        .btn-delete {
+            background: #ef4444; /* Red */
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #dc2626;
+            transform: translateY(-1px);
+        }
+
+        /* --- ICONS (Thay thế Glyphs) --- */
+        .icon {
+            font-size: 14px;
+            font-style: normal;
+        }
+        .icon-edit:before { content: '✎'; }
+        .icon-trash:before { content: '🗑'; }
+        
+        /* --- PAGINATION (Phần footer) --- */
+        .panel-footer {
+            padding: 15px 25px;
+            background: #f8fafc;
+            border-top: 1px solid #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .pagination-controls {
+            display: inline-flex;
+            gap: 4px;
+            margin: 0 auto;
+        }
+        
+        .btn-page {
+            padding: 8px 12px;
+            min-width: 40px;
+            height: 40px;
+            border-radius: 4px;
+        }
+
+        .btn-primary { background: #3b82f6; color: white; }
+        .btn-primary:hover { background: #2563eb; }
+        
+        .btn-danger { background: #ef4444; color: white; }
+        .btn-danger:hover { background: #dc2626; }
+
+        .btn-success { background: #e0e7ff !important; color: #3b82f6 !important; font-weight: 700 !important; cursor: default; }
+        .btn-success:hover { background: #e0e7ff !important; }
+
+        /* Pagination Icons */
+        .icon-first:before { content: '«'; font-size: 16px; } 
+        .icon-prev:before { content: '‹'; font-size: 16px; }  
+        .icon-next:before { content: '›'; font-size: 16px; }
+        .icon-last:before { content: '»'; font-size: 16px; }
+    </style>
+</head>
+<body>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+
+<div class="panel panel-default" ng-if="items" ng-controller="ProductListController">
+	<div class="panel-heading">Product List</div>
+	<div class="table-responsive">
+		<table class="product-table">
+			<thead>
+				<tr>
+					<th>ID</th>
+					<th>Tên Sản Phẩm</th>
+					<th class="text-right">Giá</th>
+					<th>Ngày Tạo</th>
+					<th class="text-center">Ảnh</th>
+					<th>Danh Mục</th>
+					<th class="text-center">Trạng Thái</th>
+					<th class="text-center">Hành Động</th>
+				</tr>
+			</thead>
+			<tbody>
+                <tr ng-repeat="item in pager.items">
+					<td><strong>{{item.id}}</strong></td>
+					<td>{{item.name}}</td>
+					<td class="price">${{item.price | number : 2}}</td>
+					<td>{{item.createDate | date : 'dd-MM-yyyy'}}</td>
+					<td class="text-center">
+						<img ng-src="/images/products/{{item.image}}" alt="{{item.name}}" class="image-thumb">
+                    </td>
+					<td><span class="category-badge">{{item.category.name}}</span></td>
+					<td class="text-center">
+						<span ng-if="item.available" class="badge-yes">✓ Yes</span>
+						<span ng-if="!item.available" class="badge-no">✗ No</span>
+					</td>
+					<td class="text-center">
+						<div class="action-group">
+							<a ng-click="edit(item)" href="" class="btn btn-action btn-edit" title="Chỉnh sửa">
+								<span class="icon icon-edit"></span>
+							</a>
+							<a ng-click="delete(item)" href="" class="btn btn-action btn-delete" title="Xóa">
+								<span class="icon icon-trash"></span>
+							</a>
+						</div>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+    
+	<div class="panel-footer">
+		<div class="pagination-controls">
+			<button ng-click="pager.first()" class="btn btn-page btn-danger">
+				<span class="icon icon-first"></span>
+			</button>
+			<button ng-click="pager.prev()" class="btn btn-page btn-primary">
+				<span class="icon icon-prev"></span>
+			</button>
+			<button class="btn btn-page btn-success page-info">{{pager.page + 1}} of {{pager.count}}</button>
+			<button ng-click="pager.next()" class="btn btn-page btn-primary">
+				<span class="icon icon-next"></span>
+			</button>
+			<button ng-click="pager.last()" class="btn btn-page btn-danger">
+				<span class="icon icon-last"></span>
+			</button>
+		</div>
+	</div>
+</div>
+
+<script>
+    // Đây là nơi bạn sẽ định nghĩa AngularJS module và controller nếu cần chạy độc lập
+    // Ví dụ: angular.module('myApp', []);
+    // angular.module('myApp').controller('ProductListController', function($scope) { /* ... */ });
+</script>
+
+</body>
+</html>

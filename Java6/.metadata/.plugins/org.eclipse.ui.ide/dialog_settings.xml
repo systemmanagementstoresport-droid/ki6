@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<section name="Workbench">
+	<section name="SmartImportWizard">
+		<item key="SmartImportRootWizardPage.STORE_HIDE_ALREADY_OPEN" value="false"/>
+		<item key="SmartImportRootWizardPage.STORE_CLOSE_IMPORTED" value="false"/>
+		<item key="SmartImportRootWizardPage.STORE_NESTED_PROJECTS" value="true"/>
+		<item key="SmartImportRootWizardPage.STORE_CONFIGURE_NATURES" value="true"/>
+		<list key="org.eclipse.ui.internal.wizards.datatransfer.SmartImportRootWizardPage.knownSources">
+			<item value="C:\Users\ADMIN\Desktop\Java6\Java6\SOF306_Lap trinh Java 6\Source Codes\J6D8"/>
+			<item value="D:\Ki6\Java6\Ps32722_Lab6_java6"/>
+			<item value="D:\DuAnCaNhan\Project"/>
+			<item value="C:\Users\ADMIN\Downloads\PS32722_internship"/>
+			<item value="C:\Users\ADMIN\Downloads\J6D8"/>
+			<item value="C:\Users\ADMIN\Downloads\FireBase"/>
+			<item value="C:\Users\ADMIN\Downloads\thijava6"/>
+			<item value="C:\Users\ADMIN\Downloads\Java61\Java6\SOF306_Lap trinh Java 6\Source Codes\J6D5"/>
+			<item value="C:\Users\ADMIN\Downloads\SOF306-JAVA6-main\SOF306-JAVA6-main\Dangthpc04349_Lab05_Java6"/>
+			<item value="C:\Users\ADMIN\Downloads\SOF306-JAVA6-main\SOF306-JAVA6-main\Dangthpc04349_Lab06_Java6"/>
+			<item value="D:\Ki6\Java6\Java6_ps32722_Lab5_java6"/>
+			<item value="C:\Users\ADMIN\Downloads\test voi sql"/>
+			<item value="D:\Ki6\Java6\PS32722_phuongnam_Lab4_Java6"/>
+			<item value="C:\Users\ADMIN\Downloads\assignment-java6 (1)"/>
+			<item value="D:\Ki6\Java6\ASM_jav6"/>
+			<item value="D:\Ki6\Java6\Lab8"/>
+			<item value="C:\Users\ADMIN\Downloads\PS32435_Java6_ASMkiet"/>
+			<item value="D:\Ki6\Java6\PS32722_asm"/>
+			<item value="D:\Ki6\Java6\Assigment-java6"/>
+			<item value="D:\Ki6\Java6\Ps32722_PN_Assignment_java6"/>
+			<item value="C:\Users\ADMIN\Downloads\Java6s\Java6\SOF306_Lap trinh Java 6\Source Codes\PS32722_Bai5_Lab7_j6"/>
+			<item value="C:\Users\ADMIN\Downloads\Java6s\Java6\SOF306_Lap trinh Java 6\Source Codes\J6D73"/>
+			<item value="C:\Users\ADMIN\Downloads\Java6s\Java6\SOF306_Lap trinh Java 6\Source Codes\J6D742"/>
+			<item value="C:\Users\ADMIN\Downloads\Java6s\Java6\SOF306_Lap trinh Java 6\Source Codes\J6D741"/>
+			<item value="C:\Users\ADMIN\Downloads\Java6s\Java6\SOF306_Lap trinh Java 6\Source Codes\J6D74"/>
+			<item value="C:\Users\ADMIN\Downloads\Java61\Java6\SOF306_Lap trinh Java 6\Source Codes\Lab7_Bảo mật restfulAPI"/>
+			<item value="C:\Users\ADMIN\Downloads\Java61\Java6\SOF306_Lap trinh Java 6\Source Codes\J6D74"/>
+			<item value="C:\Users\ADMIN\Downloads\Java61\Java6\SOF306_Lap trinh Java 6\Source Codes\PS32722_Lab7_j6"/>
+			<item value="C:\Users\ADMIN\Downloads\Java61\Java6\SOF306_Lap trinh Java 6\Source Codes\J6D73"/>
+			<item value="C:\Users\ADMIN\Downloads\Java61\Java6\SOF306_Lap trinh Java 6\Source Codes\Ps32722_LAB7_Java6_PN"/>
+			<item value="C:\Users\ADMIN\Downloads\Java61\Java6\SOF306_Lap trinh Java 6\Source Codes\PS32722_PN_Lab7_J6"/>
+			<item value="C:\Users\ADMIN\Downloads\Java65\Java6\SOF306_Lap trinh Java 6\Source Codes\PS32722_PN_Lab7_java6"/>
+			<item value="C:\Users\ADMIN\Downloads\Java65\Java6\SOF306_Lap trinh Java 6\Source Codes\J6D72"/>
+			<item value="C:\Users\ADMIN\Downloads\Java65\Java6\SOF306_Lap trinh Java 6\Source Codes\J6D74"/>
+			<item value="C:\Users\ADMIN\Downloads\Java65\Java6\SOF306_Lap trinh Java 6\Source Codes\PS32722_PN_Lab7_J6"/>
+			<item value="D:\Ki6\Java6\PS32722_phuongnam_Lab7_java6"/>
+			<item value="D:\Ki6\Java6\PS32722_Lab7_java6"/>
+			<item value="C:\Users\ADMIN\Downloads\Java6s\Java6\SOF306_Lap trinh Java 6\Source Codes\J6D71"/>
+			<item value="C:\Users\ADMIN\Downloads\Java6s\Java6\SOF306_Lap trinh Java 6\Source Codes\J6D8"/>
+			<item value="C:\Users\ADMIN\Downloads\assignment-java6\assignment-java6"/>
+			<item value="C:\Users\ADMIN\Downloads\Java65\Java6\SOF306_Lap trinh Java 6\Source Codes\J6D8"/>
+			<item value="D:\Ki6\Java6\Ps32722_PhuowngNam_Assi_java6"/>
+			<item value="C:\Users\ADMIN\Downloads\Java\Java6\SOF306_Lap trinh Java 6\Source Codes\J6D8"/>
+			<item value="C:\Users\ADMIN\Downloads\Java66\Java6\SOF306_Lap trinh Java 6\Source Codes\J6D8"/>
+			<item value="C:\Users\ADMIN\Downloads\Java61\Java6\SOF306_Lap trinh Java 6\Source Codes\J6D8"/>
+			<item value="D:\Ki6\assignment-java6_1\assignment-java6_1"/>
+			<item value="D:\Ki6\assignment-java6_1"/>
+			<item value="D:\Ki6\SOF306-JAVA6\PS32722_phuongnam_Lab06_Java6\PS32722_Phuongnam_Lab06_Java6"/>
+			<item value="D:\Ki6\SOF306-JAVA6\PS32722_phuongnam_Lab06_Java6"/>
+			<item value="C:\Users\ADMIN\Downloads\Java6\Java6\SOF306_Lap trinh Java 6\Source Codes\J6D5"/>
+			<item value="D:\Ki6\Java6\Java6_ps32722_Lab5_java6\Ps32722_phuongnam_lab5_Java6"/>
+			<item value="C:\Users\ADMIN\Downloads\lab\SOF306-JAVA6-main\Dangthpc04349_Lab05_Java6"/>
+			<item value="D:\Ki6\Java6\PS32722_phuongnam_Lab03_Java6"/>
+			<item value="D:\Ki6\Java6\PS32722_phuongnam_Lab05_Java6\PS32722_Lab05_Java6"/>
+			<item value="D:\Ki6\SOF306-JAVA6\PS32722_phuongnam_Lab05_Java6"/>
+			<item value="D:\Ki6\Java6\PS32722_phuongnam_Lab05_Java6"/>
+			<item value="D:\Ki6\Java6\assignment-java6"/>
+			<item value="C:\Users\ADMIN\Downloads\Java6\Java6\SOF306_Lap trinh Java 6\Source Codes\J6D8"/>
+			<item value="D:\Ki6\Java5\Assignment_java5"/>
+			<item value="D:\Ki6\Java5\Assignment1_java5"/>
+			<item value="D:\Ki6\Java5\Asm1_nhom6\Asm1_nhom6"/>
+			<item value="D:\Ki6\Java5\Asm1_nhom6"/>
+			<item value="D:\Ki6\Java5\PS32722_Lab5_lab6"/>
+			<item value="D:\Ki5\Asm_Java4"/>
+			<item value="D:\Ki6\SOF306-JAVA6\PS32722_phuongnam_Lab04_Java6\RestAPI_FireBase"/>
+			<item value="D:\Ki6\Java5\PS32722-Lab4"/>
+			<item value="D:\Ki6\Java5\Ps32722_Phuongnam_Lab1"/>
+			<item value="D:\Ki6\SOF306-JAVA6\PS32722_phuongnam_Lab03_Java6"/>
+			<item value="C:\Users\ADMIN\Downloads\PS32435_Java6_Lab2"/>
+			<item value="D:\Ki6\SOF306-JAVA6\PS32722_phuongnam_Lab02_Java6"/>
+			<item value="C:\Users\ADMIN\Downloads\SOF306-JAVA6-main\SOF306-JAVA6-main\Dangthpc04349_Lab01_Java6"/>
+		</list>
+		<section name="SmartImportWizard.dialogBounds">
+			<item key="DIALOG_X_ORIGIN" value="33"/>
+			<item key="DIALOG_Y_ORIGIN" value="35"/>
+			<item key="DIALOG_WIDTH" value="935"/>
+			<item key="DIALOG_HEIGHT" value="726"/>
+			<item key="DIALOG_FONT_NAME" value="1|Segoe UI|9.0|0|WINDOWS|1|-15|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+		</section>
+	</section>
+	<section name="SaveAsDialogSettings">
+		<item key="DIALOG_X_ORIGIN" value="619"/>
+		<item key="DIALOG_Y_ORIGIN" value="89"/>
+		<item key="DIALOG_WIDTH" value="700"/>
+		<item key="DIALOG_HEIGHT" value="645"/>
+		<item key="DIALOG_FONT_NAME" value="1|Segoe UI|9.0|0|WINDOWS|1|-15|0|0|0|400|0|0|0|1|0|0|0|0|Segoe UI"/>
+	</section>
+</section>

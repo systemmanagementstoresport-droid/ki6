@@ -1,0 +1,13 @@
+package com.poly.service;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Configurable;
+import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+@Configurable
+public class InterceptorConfig implements WebMvcConfigurer {
+	@Autowired
+	GlobalInterceptor global;
+public void addinterceptors(InterceptorRegistry re)
+}

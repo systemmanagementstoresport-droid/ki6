@@ -1,0 +1,39 @@
+<div xmlns:th="http://www.thymeleaf.org">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark py-3"> 
+    <div class="container">
+            <a class="navbar-brand text-uppercase fw-bold" th:href="@{/}">BrandLogo</a>
+            
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="mainNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link px-3" th:href="@{/}">Home</a></li>
+                    
+                    <li class="nav-item" th:if="${#request.isUserInRole('DIRE') or #request.isUserInRole('STAF')}">
+                        <a class="nav-link px-3 text-warning" th:href="@{/admin/home/index}">Administration</a>
+                    </li>
+
+                    <th:block th:unless="${#request.remoteUser}">
+                        <li class="nav-item ms-2">
+                            <a class="btn btn-outline-light btn-sm px-4" th:href="@{/security/login/form}">Sign In</a>
+                        </li>
+                    </th:block>
+
+                    <th:block th:if="${#request.remoteUser}">
+                        <li class="nav-item"><a class="nav-link px-3" th:href="@{/order/list}">Orders</a></li>
+                        <li class="nav-item dropdown ms-2">
+                            <a class="nav-link dropdown-toggle btn btn-dark border border-secondary" href="#" role="button" data-bs-toggle="dropdown">
+                                {{$auth.user.fullname}}
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end dropdown-menu-dark">
+                                <li><a class="dropdown-item" th:href="@{/security/logoff}">Sign Out</a></li>
+                            </ul>
+                        </li>
+                    </th:block>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</div>

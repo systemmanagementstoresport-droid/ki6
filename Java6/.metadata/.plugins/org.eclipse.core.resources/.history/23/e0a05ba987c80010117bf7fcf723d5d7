@@ -1,0 +1,48 @@
+app = angular.module("app", ["ngRoute"]);
+
+app.run(function($http, $rootScope){
+    $http.get(`/rest/security/authentication`).then(resp => {
+    	if(resp.data){
+    		$auth = $rootScope.$auth = resp.data;
+        	$http.defaults.headers.common["Authorization"] = $auth.token;
+    	}
+    });
+})
+
+app.config(function ($routeProvider) {
+  $routeProvider
+    .when("/product", {
+      templateUrl: "/assets/admin/product/index.html",
+      controller: "product-ctrl"
+    })
+    .when("/authorize", {
+      templateUrl: "/assets/admin/authority/index.html",
+      controller: "authority-ctrl"
+    })
+    .when("/unauthorized", {
+      templateUrl: "/assets/admin/authority/unauthorized.html",
+      controller: "authority-ctrl"
+    })
+    .otherwise({
+      template: "<h1 class='text-center'>FPT Polytechnic Administration</h1>"
+    });
+});
+// Ví dụ trong file admin-app.js hoặc user-service.js
+angular.module('app').controller('MainController', function($scope, $http) {
+    // 1. Định nghĩa hàm lấy thông tin người dùng
+    $scope.loadUserInfo = function() {
+        $http.get('/api/user/info') // Thay bằng endpoint thực tế của bạn
+            .then(function(response) {
+                // 2. Lưu thông tin người dùng vào scope
+                $scope.currentUser = response.data;
+            })
+            .catch(function(error) {
+                console.error("Lỗi khi lấy thông tin người dùng:", error);
+                // Gán giá trị mặc định nếu thất bại
+                $scope.currentUser = { fullName: 'Guest', username: 'guest' };
+            });
+    };
+
+    // Tải thông tin ngay khi Controller được khởi tạo
+    $scope.loadUserInfo();
+});

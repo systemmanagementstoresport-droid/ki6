@@ -1,0 +1,75 @@
+<style>
+
+.bg-orange-light {
+    background-color: #fff0e6;
+}
+
+/* Màu chữ cho icon (Màu cam đậm - giống Orangered cũ của bạn nhưng sang hơn) */
+.text-orange {
+    color: #ff4500;
+}
+
+/* Định dạng vòng tròn chứa icon */
+.icon-circle {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.4rem;
+    transition: all 0.3s ease;
+}
+
+/* Hiệu ứng hover cho toàn bộ Widget */
+.cart-widget {
+    transition: all 0.3s ease;
+    border: 1px solid transparent;
+}
+
+.cart-widget:hover {
+    transform: translateY(-3px); /* Nhấc nhẹ widget lên */
+    box-shadow: 0 .5rem 1rem rgba(0,0,0,.15)!important; /* Tăng bóng đổ */
+    border-color: #ff4500; /* Viền màu cam xuất hiện */
+}
+
+.cart-widget:hover .icon-circle {
+    background-color: #ff4500; /* Đảo màu nền icon */
+    color: white; /* Đảo màu icon */
+    transform: rotate(-10deg); /* Lắc nhẹ icon */
+}
+
+.cart-widget:hover .cart-info span.text-dark {
+    color: #ff4500 !important; /* Đổi màu giá tiền */
+}
+</style>
+<div xmlns:th="http://www.thymeleaf.org">
+    <div class="card border-0 shadow-sm rounded-3 overflow-hidden cart-widget">
+        <a th:href="@{/cart/view}" class="d-block text-decoration-none">
+            <div class="card-body p-3 d-flex align-items-center">
+                
+                <div class="position-relative me-3">
+                    <div class="icon-circle bg-orange-light text-orange">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                    </div>
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger border border-white">
+                        {{cart.count}}
+                    </span>
+                </div>
+
+                <div class="cart-info">
+                    <span class="d-block text-secondary text-uppercase fw-bold" style="font-size: 0.75rem; letter-spacing: 1px;">
+                        Giỏ hàng
+                    </span>
+                    <span class="d-block text-dark fw-bolder fs-5 mt-1">
+                        $ {{cart.amount | number : 2}}
+                    </span>
+                </div>
+                
+                <div class="ms-auto text-secondary">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </div>
+            </div>
+        </a>
+    </div>
+</div>

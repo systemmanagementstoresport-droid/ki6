@@ -1,0 +1,23 @@
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.ManyToOne;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class Developer {
+    @Id
+    private Integer id;
+    private String fullName;
+    private Integer salary;
+    private Integer allowance;
+
+    @ManyToOne
+    @JoinColumn(name = "position_id") // Tên cột trong bảng
+    private Position position;
+}

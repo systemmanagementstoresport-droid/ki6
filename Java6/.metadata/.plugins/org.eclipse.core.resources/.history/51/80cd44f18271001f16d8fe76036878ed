@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create Developer</title>
+</head>
+<body>
+    <h1>Create New Developer</h1>
+    <form action="#" th:action="@{/developers/create}" th:object="${developer}" method="post">
+        <label for="fullName">Full Name:</label>
+        <input type="text" id="fullName" th:field="*{fullName}" />
+        <label for="salary">Salary:</label>
+        <input type="number" id="salary" th:field="*{salary}" />
+        <label for="allowance">Allowance:</label>
+        <input type="number" id="allowance" th:field="*{allowance}" />
+        <label for="position">Position:</label>
+        <select id="position" th:field="*{position}" th:options="${positions}">
+            <option th:value="${position.id}" th:text="${position.name}"></option>
+        </select>
+        <button type="submit">Create</button>
+    </form>
+    <a href="/developers">Back to list</a>
+</body>
+</html>

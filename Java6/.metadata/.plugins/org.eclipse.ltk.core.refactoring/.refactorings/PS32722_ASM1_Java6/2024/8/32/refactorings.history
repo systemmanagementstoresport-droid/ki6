@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy element &apos;CategoryService.java&apos; to &apos;J6D8/src/main/java/poly.store.service&apos;&#x0D;&#x0A;- Original project: &apos;PS32722_ASM1_Java6&apos;&#x0D;&#x0A;- Destination element: &apos;J6D8/src/main/java/poly.store.service&apos;&#x0D;&#x0A;- Original element: &apos;Poly.store.service.CategoryService.java&apos;" description="Copy compilation unit" destination="=J6D8/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;poly.store.service" element1="/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;Poly.store.service{CategoryService.java" files="0" flags="589830" folders="0" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyResources" stamp="1722750030212" units="1" version="1.0"/>
+</session>

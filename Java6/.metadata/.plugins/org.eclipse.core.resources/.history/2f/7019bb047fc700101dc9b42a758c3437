@@ -1,0 +1,137 @@
+<div xmlns:th="http://www.thymeleaf.org"
+	th:replace="~{/layout/index :: dynamic (~{::main})}">
+	<main style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); min-height: 100vh; padding: 40px 20px;">
+		<div class="card light-card shadow-lg rounded-4 mb-4"
+			th:fragment="cart_frag" style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px); border-radius: 24px; border: none; box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15); max-width: 1400px; margin: 0 auto;">
+
+			<div class="card-header category-header text-uppercase fw-bold" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 25px 30px; border-radius: 24px 24px 0 0; border: none; font-size: 18px; letter-spacing: 1px;">
+				<i class="fa-solid fa-cart-shopping me-2" style="font-size: 24px; vertical-align: middle;"></i> GIỎ HÀNG CỦA BẠN
+			</div>
+
+			<div __ng-if__="!cart.items.length" class="card-body text-center py-5" style="padding: 80px 40px;">
+				<div style="background: linear-gradient(135deg, #ffecd2, #fcb69f); width: 120px; height: 120px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 30px; box-shadow: 0 10px 30px rgba(252, 182, 159, 0.3);">
+					<i class="fa-solid fa-heart-crack text-muted mb-3" style="font-size: 50px; color: #ff6b6b !important; margin: 0;"></i>
+				</div>
+				<h3 class="text-muted fw-normal" style="color: #333 !important; font-size: 28px; font-weight: 600 !important; margin-bottom: 15px;">Giỏ hàng của bạn đang trống!</h3>
+				<p style="color: #888; font-size: 16px; margin-bottom: 30px;">Hãy khám phá và thêm sản phẩm yêu thích vào giỏ nhé</p>
+				<a th:href="@{/}" class="btn btn-outline-primary mt-3" style="background: linear-gradient(135deg, #667eea, #764ba2); color: white; padding: 14px 40px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 16px; box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4); border: none; display: inline-block; transition: all 0.3s ease;">
+					<i class="fa-solid fa-shopping-bag" style="margin-right: 8px;"></i>Tiếp tục mua sắm
+				</a>
+			</div>
+
+			<div __ng-if__="cart.items.length" class="card-body p-0" style="padding: 0;">
+				<table
+					class="table table-hover table-striped table-borderless mb-0 align-middle" style="margin: 0; border-collapse: separate; border-spacing: 0;">
+					<thead style="background: linear-gradient(135deg, #f8f9fa, #e9ecef);">
+						<tr>
+							<th class="text-center" style="padding: 20px 15px; font-weight: 600; color: #555; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; border: none;">Mã SP</th>
+							<th class="text-center" style="padding: 20px 15px; font-weight: 600; color: #555; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; border: none;">Ảnh Sản phẩm</th>
+							<th class="text-center" style="padding: 20px 15px; font-weight: 600; color: #555; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; border: none;">Tên Sản phẩm</th>
+							<th class="text-end" style="padding: 20px 15px; font-weight: 600; color: #555; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; border: none;">Đơn giá</th>
+							<th class="text-center" style="padding: 20px 15px; font-weight: 600; color: #555; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; border: none;">Số lượng</th>
+							<th class="text-end" style="padding: 20px 15px; font-weight: 600; color: #555; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; border: none;">Thành tiền</th>
+							<th style="padding: 20px 15px; border: none; width: 80px;"></th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr __ng-repeat__="item in cart.items" style="border-bottom: 1px solid #f0f0f0; transition: all 0.3s ease;">
+							<td class="text-center" style="padding: 25px 15px;">
+								<span style="background: linear-gradient(135deg, #e3f2fd, #bbdefb); padding: 8px 14px; border-radius: 10px; font-weight: 600; color: #1976d2; font-size: 13px; display: inline-block;">{{item.id}}</span>
+							</td>
+							<td class="text-center" style="padding: 25px 15px;">
+								<img __ng-src__="/assets/images/{{item.image}}"
+									 alt="{{item.name}}"
+									 class="cart-image" style="width: 90px; height: 90px; object-fit: cover; border-radius: 16px; box-shadow: 0 8px 20px rgba(0,0,0,0.12); border: 3px solid white; transition: all 0.3s ease;">
+							</td>
+							<td style="padding: 25px 15px; font-weight: 600; color: #333; font-size: 15px;">{{item.name}}</td>
+							<td class="text-end text-danger fw-bold" style="padding: 25px 15px; color: #ff6b6b !important; font-weight: 700 !important; font-size: 17px;">{{
+								item.price.toLocaleString('vi-VN') }} VND</td>
+
+							<td class="text-center" style="padding: 25px 15px;">
+								<div
+									class="d-flex align-items-center justify-content-center quantity-control" style="display: flex; align-items: center; justify-content: center; gap: 10px;">
+
+									<button class="btn btn-outline-secondary btn-sm qty-btn"
+										__ng-click__="item.qty = item.qty > 1 ? item.qty - 1 : 1; cart.saveToLocalStorage()" style="background: white; border: 2px solid #e0e0e0; width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; padding: 0; color: #666; transition: all 0.3s ease; cursor: pointer;">
+										<i class="fa-solid fa-minus" style="font-size: 12px;"></i>
+									</button>
+
+									<input type="number" __ng-model__="item.qty"
+										__ng-change__="cart.saveToLocalStorage()" min="1"
+										class="form-control form-control-sm text-center qty-input" style="width: 70px; text-align: center; border: 2px solid #e0e0e0; border-radius: 10px; padding: 8px; font-weight: 600; color: #333; font-size: 16px; outline: none; transition: all 0.3s ease;" />
+
+									<button class="btn btn-outline-secondary btn-sm qty-btn"
+										__ng-click__="item.qty = item.qty + 1; cart.saveToLocalStorage()" style="background: linear-gradient(135deg, #667eea, #764ba2); border: none; width: 36px; height: 36px; border-radius: 10px; display: flex; align-items: center; justify-content: center; padding: 0; color: white; transition: all 0.3s ease; cursor: pointer; box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);">
+										<i class="fa-solid fa-plus" style="font-size: 12px;"></i>
+									</button>
+								</div>
+							</td>
+							<td class="text-end text-danger fw-bold" style="padding: 25px 15px; color: #28a745 !important; font-weight: 700 !important; font-size: 19px;">{{
+								cart.amt_of(item).toLocaleString('vi-VN') }} VND</td>
+
+							<td style="padding: 25px 15px; text-align: center;">
+								<button __ng-click__="cart.remove(item.id)"
+									class="btn btn-sm btn-outline-danger" style="background: linear-gradient(135deg, #ff6b6b, #ee5a52); border: none; width: 42px; height: 42px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; color: white; transition: all 0.3s ease; cursor: pointer; box-shadow: 0 4px 12px rgba(255, 107, 107, 0.3);">
+									<i class="fa-solid fa-trash-can" style="font-size: 15px;"></i>
+								</button>
+							</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div __ng-if__="cart.items.length"
+				class="card-footer d-flex justify-content-between align-items-center p-3" style="background: linear-gradient(135deg, #f8f9fa, #ffffff); border-radius: 0 0 24px 24px; padding: 30px !important; border: none; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 20px; box-shadow: 0 -4px 20px rgba(0,0,0,0.05);">
+
+				<h4 class="mb-0 fw-bold" style="margin: 0; font-size: 16px; font-weight: 600; color: #666;">
+					Tổng cộng: <span class="text-success ms-2" style="font-size: 32px; font-weight: 700; background: linear-gradient(135deg, #28a745, #20c997); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-left: 10px;"> {{
+						cart.amount.toLocaleString('vi-VN') }} VND </span>
+				</h4>
+
+
+				<div style="display: flex; gap: 15px; flex-wrap: wrap;">
+					<button __ng-click__="cart.clear()" class="btn btn-outline-danger me-2" style="background: white; color: #ff6b6b; border: 2px solid #ff6b6b; padding: 14px 30px; border-radius: 50px; font-weight: 600; font-size: 15px; transition: all 0.3s ease; cursor: pointer; margin: 0;">
+						<i class="fa-solid fa-trash-can me-1" style="margin-right: 8px;"></i> Xóa hết
+					</button>
+					<a th:href="@{/order/checkout}"
+						class="btn btn-primary checkout-btn" style="background: linear-gradient(135deg, #28a745, #20c997); color: white; padding: 14px 40px; border-radius: 50px; text-decoration: none; font-weight: 600; font-size: 15px; box-shadow: 0 8px 20px rgba(40, 167, 69, 0.4); border: none; display: inline-block; transition: all 0.3s ease;"> 
+						<i class="fa-solid fa-credit-card me-1" style="margin-right: 8px;"></i> THANH TOÁN
+					</a>
+				</div>
+			</div>
+		</div>
+		
+		<style>
+			/* Hover Effects */
+			.btn:hover, button:hover, a.btn:hover {
+				transform: translateY(-2px);
+				opacity: 0.9;
+			}
+			
+			tbody tr:hover {
+				background-color: rgba(102, 126, 234, 0.05) !important;
+			}
+			
+			.cart-image:hover {
+				transform: scale(1.1);
+				box-shadow: 0 12px 30px rgba(0,0,0,0.2);
+			}
+			
+			input[type="number"]:focus {
+				border-color: #667eea;
+				box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+			}
+			
+			/* Remove input arrows */
+			input[type="number"]::-webkit-inner-spin-button,
+			input[type="number"]::-webkit-outer-spin-button {
+				-webkit-appearance: none;
+				margin: 0;
+			}
+			
+			input[type="number"] {
+				-moz-appearance: textfield;
+			}
+		</style>
+	</main>
+</div>

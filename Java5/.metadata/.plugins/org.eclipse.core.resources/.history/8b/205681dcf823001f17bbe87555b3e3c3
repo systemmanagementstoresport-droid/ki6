@@ -1,0 +1,12 @@
+package lab4jsp.controller;
+
+import org.springframework.stereotype.Controller;
+import org.springframework.web.bind.annotation.RequestMapping;
+
+@Controller
+public class MailController {
+@RequestMapping("/form")
+public String showForm() {
+	return"form_mail";
+}
+}

@@ -1,0 +1,99 @@
+<div xmlns:th="http://www.thymeleaf.org" th:replace="~{/layout/index :: dynamic (~{::main})}">
+<style>
+.product-card {
+    border-radius: 16px;
+    overflow: hidden;
+    background: #fff;
+    transition: .3s;
+    border: 1px solid #eee;
+}
+
+.product-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+}
+
+.product-image {
+    position: relative;
+    height: 240px;
+    background: #f7f7f7;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.product-image img {
+    max-height: 200px;
+    width: auto;
+    transition: .3s;
+}
+
+.product-card:hover img {
+    transform: scale(1.08);
+}
+
+.product-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #ff4757;
+    color: white;
+    padding: 5px 10px;
+    border-radius: 50px;
+    font-size: 13px;
+}
+
+.product-info {
+    text-align: center;
+}
+
+.product-title {
+    font-size: 18px;
+    font-weight: 600;
+    color: #333;
+    min-height: 48px;
+}
+
+.product-price {
+    margin-top: 8px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #2ecc71;
+}
+
+.product-actions {
+    display: flex;
+    justify-content: center;
+}
+
+</style>
+<main>
+    <div class="container py-4">
+        <div class="row g-4">
+            <div class="col-md-4" th:each="p: ${items}">
+                <div class="product-card shadow-sm">
+                    <div class="product-image">
+                        <a th:href="@{|/product/detail/${p.id}|}">
+                            <img th:src="@{|/assets/images/${p.image}|}" alt="" />
+                        </a>
+                        <span class="product-badge">NEW</span>
+                    </div>
+
+                    <div class="product-info p-3">
+                        <h5 class="product-title" th:text="${p.name}"></h5>
+
+                        <div class="product-price">
+                            <span>$</span><span th:text="${p.price}"></span>
+                        </div>
+
+                        <div class="product-actions mt-3">
+                            <div th:replace="~{/product/_actions::item_id(${p.id})}"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+
+</div>

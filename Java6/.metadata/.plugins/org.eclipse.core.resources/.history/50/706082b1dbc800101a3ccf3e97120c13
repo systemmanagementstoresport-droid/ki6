@@ -1,0 +1,66 @@
+<div class="panel panel-default">
+    <div class="panel-heading">CATEGORY EDITION</div>
+
+  <div class="panel-body">
+    <div class="row">
+
+        <div class="col-sm-8">
+
+            <div class="row">
+                <!-- CATEGORY ID -->
+                <div class="form-group col-sm-12">
+                    <div>ID</div>
+                    <input ng-model="form.id" class="form-control" placeholder="Category ID" disabled>
+                </div>
+            </div>
+
+            <div class="row">
+                <!-- CATEGORY NAME -->
+                <div class="form-group col-sm-12">
+                    <div>Name</div>
+                    <input ng-model="form.name" class="form-control" placeholder="Enter category name">
+                </div>
+            </div>
+
+            <div class="row" style="margin-top:10px;">
+                <!-- CREATED AT -->
+                <div class="form-group col-sm-6">
+                    <div>Created At</div>
+                    <input class="form-control" ng-model="form.createdAt" disabled>
+                </div>
+
+                <!-- UPDATED AT -->
+                <div class="form-group col-sm-6">
+                    <div>Updated At</div>
+                    <input class="form-control" ng-model="form.updatedAt" disabled>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+
+    <!-- ACTION BUTTONS -->
+    <div class="panel-footer text-center">
+        <!-- CREATE -->
+        <button ng-click="create()" class="btn btn-primary">
+            <b class="glyphicon glyphicon-plus"></b> Create
+        </button>
+
+        <!-- UPDATE -->
+        <button ng-click="update()" ng-disabled="!form.id" class="btn btn-success">
+            <b class="glyphicon glyphicon-save"></b> Update
+        </button>
+
+        <!-- DELETE -->
+        <button ng-click="delete(form)" ng-disabled="!form.id" class="btn btn-danger">
+            <b class="glyphicon glyphicon-trash"></b> Delete
+        </button>
+
+        <!-- RESET -->
+        <button ng-click="reset()" class="btn btn-info">
+            <b class="glyphicon glyphicon-refresh"></b> Reset
+        </button>
+    </div>
+</div>

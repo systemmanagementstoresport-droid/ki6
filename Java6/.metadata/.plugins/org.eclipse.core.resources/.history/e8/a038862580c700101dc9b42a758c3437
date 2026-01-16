@@ -1,0 +1,520 @@
+/* === 0. GLOBAL & FONT SETUP === */
+body {
+    font-family: 'Poppins', sans-serif; /* Áp dụng font mới */
+    background-color: #f8f9fa; /* Nền xám nhẹ cho Card trắng nổi bật */
+}
+
+a {
+    text-decoration: none;
+}
+
+/* === 1. NAVBAR (_menu.html) - Giữ CSS Custom của bạn === */
+
+.main-navbar {
+    background: white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); /* Bóng đổ nhẹ hơn */
+    padding: 0;
+    border-bottom: none; /* Bỏ viền dưới */
+}
+
+.main-navbar .container-fluid {
+    padding: 0 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.nav.main-nav-list {
+    display: flex;
+    list-style: none;
+    gap: 0;
+    align-items: center;
+    margin: 0;
+}
+
+.nav.main-nav-list li, .user-info-list li {
+    position: relative;
+    height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+.nav.main-nav-list li a, .user-info-list li a {
+    color: #333;
+    text-decoration: none;
+    padding: 0 20px; /* Giảm padding */
+    display: flex;
+    align-items: center;
+    height: 100%;
+    transition: all 0.3s ease;
+    font-size: 15px;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+    position: relative;
+}
+
+.nav.main-nav-list li a::after, .user-info-list li a::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: #FF5722; /* Màu Cam/Đỏ mới */
+    transition: width 0.3s ease;
+}
+
+.nav.main-nav-list li a:hover, .user-info-list li a:hover {
+    color: #FF5722;
+}
+
+.nav.main-nav-list li a:hover::after, .user-info-list li a:hover::after {
+    width: 100%;
+}
+
+.user-info-list {
+    margin-left: auto !important;
+}
+
+/* Responsive */
+@media (max-width: 992px) { /* Cho mobile/tablet */
+    .main-navbar .container-fluid {
+        padding: 0 15px;
+    }
+    .nav.main-nav-list {
+        display: none; /* Ẩn menu chính trên mobile (cần thêm BS Toggler nếu muốn hiện) */
+    }
+}
+
+
+/* === 2. CATEGORY CARD (_category.html) - Giữ CSS Custom Gradient === */
+.category-card {
+    border: none !important;
+    background: white;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    margin: 0 !important;
+    transition: box-shadow 0.3s ease;
+}
+
+.category-card:hover {
+	box-shadow: 0 8px 24px rgba(102, 126, 234, 0.15);
+}
+
+.category-card .category-header { /* Thay .panel-heading cũ */
+	background:orange;
+	border: none !important;
+	padding: 18px 24px !important;
+	color: white !important;
+	font-size: 16px !important;
+	font-weight: 700 !important;
+	letter-spacing: 0.5px;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	text-transform: uppercase;
+}
+.category-card .category-header i { /* Icon mới */
+    font-size: 18px;
+	color: white;
+	opacity: 0.95;
+}
+
+.category-card .category-list { /* Thay .list-group cũ */
+	border: none !important;
+	margin: 0 !important;
+	background: white;
+	padding: 8px;
+}
+
+.category-card .category-item { /* Thay .list-group-item cũ */
+	border: none !important;
+	padding: 14px 16px !important;
+	color: #2c3e50 !important;
+	background: white !important;
+	font-size: 14px !important;
+	font-weight: 600;
+	transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
+	display: flex !important;
+	align-items: center;
+	gap: 14px;
+	cursor: pointer;
+	position: relative;
+	margin-bottom: 6px;
+	border-radius: 8px !important;
+	overflow: hidden;
+}
+
+.category-card .category-item i { /* Icon mới */
+	font-size: 16px;
+	color: #667eea;
+	min-width: 24px;
+	text-align: center;
+	transition: all 0.35s ease;
+}
+
+.category-card .category-item:hover {
+	background: orange !important;
+	color: white !important;
+	padding-left: 20px !important;
+	transform: translateX(4px);
+}
+
+.category-card .category-item:hover i {
+	color: #667eea;
+	transform: scale(1.15) rotate(5deg);
+}
+
+
+/* === 3. CART WIDGET (_cart-info.html) - Đồng bộ màu sắc === */
+.cart-widget-card {
+    border-radius: 12px !important;
+    background: #fff;
+    transition: all 0.3s ease;
+    border: 1px solid transparent !important;
+}
+
+.cart-widget-card .cart-icon-wrapper {
+    width: 60px; height: 60px;
+    background: #f0f3ff; /* Nền tím nhạt */
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+    color: #667eea; /* Màu tím */
+    transition: all 0.3s ease;
+}
+
+.cart-widget-card .cart-link-btn {
+    padding: 10px 0;
+    width: 100%;
+}
+
+.cart-widget-card .cart-text {
+    font-size: 1rem;
+    color: #333;
+}
+
+.cart-widget-card .cart-amount {
+    color: #FF5722 !important; /* Giá tiền dùng màu đỏ/cam nổi bật */
+}
+
+/* Hover Effect */
+.cart-widget-card:hover {
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+    transform: translateY(-2px);
+    border-color: #667eea !important;
+}
+
+
+/* === 4. PRODUCT CARD (list.html) === */
+.product-card {
+    transition: all 0.3s ease;
+    border-radius: 12px;
+    background: white;
+    /* Loại bỏ border-0 */
+}
+
+.product-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0.8rem 2rem rgba(0, 0, 0, 0.15)!important;
+}
+
+/* === 4. PRODUCT CARD (list.html) - Cập nhật ảnh === */
+
+/* Vùng chứa ảnh - Đã có height cố định */
+.card-img-wrapper {
+    height: 200px; 
+    /* ... các thuộc tính khác ... */
+    padding: 0;
+}
+
+/* Thẻ IMG - Đảm bảo nó tuân thủ kích thước 100% */
+/* Trong site-style.css, phần 4. PRODUCT CARD */
+.card-img-top {
+    max-width: 100%; 
+    max-height: 100%; 
+    width: 100%; /* ĐÃ SỬA: Ép width 100% */
+    height: 100%; /* ĐÃ SỬA: Ép height 100% */
+    
+    object-fit: cover; /* THAY ĐỔI LỚN: Phủ kín khung (có thể cắt ảnh) */
+    
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .card-img-top {
+    transform: scale(1.1); /* Hiệu ứng Zoom ảnh khi hover */
+}
+
+.product-card .product-price {
+    /* Đã được đặt màu đỏ/cam trong HTML */
+}
+/* === 5. PRODUCT ACTIONS (_actions.html) === */
+
+/* Định dạng nút chính (Add to Cart) */
+.action-btn-primary {
+    transition: all 0.3s ease;
+    letter-spacing: 0.5px;
+}
+.action-btn-primary:hover {
+    background-color: #d9534f !important; /* Màu đậm hơn khi hover */
+    box-shadow: 0 4px 8px rgba(220, 53, 69, 0.4);
+}
+
+/* Định dạng nút phụ (Wishlist, Email) */
+.action-btn-secondary {
+    flex-grow: 1; /* Chia đều không gian giữa 2 nút */
+    padding: 0.5rem;
+    border-radius: 50rem; /* Hình tròn */
+    transition: all 0.3s ease;
+    font-size: 1.1rem;
+}
+.action-btn-secondary:hover {
+    background-color: #667eea; /* Dùng màu tím chủ đạo khi hover */
+    color: white;
+    border-color: #667eea;
+}
+/* === 0. GLOBAL & FONT SETUP (LIGHT MODE) === */
+
+
+a {
+    text-decoration: none;
+}
+
+/* === 1. NAVBAR (_menu.html) - Quay lại nền trắng === */
+
+.main-navbar {
+    background: white !important; /* Nền trắng */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05); 
+    padding: 0;
+    border-bottom: none;
+}
+
+.main-navbar a {
+    color: #333 !important; /* Chữ màu tối */
+}
+/* ... Giữ nguyên phần hiệu ứng hover (màu cam/đỏ) ... */
+
+/* === 2. CATEGORY CARD & CART WIDGET (LIGHT MODE) === */
+/* Đảm bảo chúng không bị ảnh hưởng bởi màu nền tối */
+.category-card, .cart-widget-card {
+    background-color: #ffffff !important; 
+    border: none !important;
+}
+
+
+.dark-card {
+    background-color: #ffffff !important;
+    border: 1px solid #dee2e6 !important; /* Viền sáng */
+    color: #333 !important;
+}
+.dark-header {
+    /* Giữ nguyên màu gradient tím/xanh cho tiêu đề Card/Sidebar */
+    background: orange;
+    color: white !important;
+    border-bottom: none !important;
+}
+.dark-header i {
+    color: white !important;
+}
+
+.order-detail-btn {
+    color: #0d6efd !important; /* Dùng màu xanh dương tiêu chuẩn */
+    border-color: #0d6efd !important;
+}
+.order-detail-btn:hover {
+    background-color: #0d6efd !important;
+    color: white !important;
+}
+/* === LOGIN FORM STYLES === */
+
+/* Căn giữa form trên trang */
+main form.login-form-card {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding-top: 50px; /* Khoảng cách từ Navbar */
+    max-width: 100%;
+}
+
+/* Định nghĩa kích thước và bóng đổ cho Card Form */
+.login-form-card .card {
+    max-width: 500px; /* Giới hạn chiều rộng của form */
+    width: 100%;
+}
+
+/* Định dạng tiêu đề */
+.login-form-card .card-header {
+    font-size: 1.25rem !important;
+    padding: 1.25rem !important;
+}
+
+/* Định dạng Input */
+.login-form-card .form-control-lg {
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    transition: all 0.3s;
+}
+
+.login-form-card .form-control-lg:focus {
+    box-shadow: 0 0 0 0.25rem rgba(102, 126, 234, 0.25); /* Shadow màu tím */
+    border-color: #667eea;
+}
+
+/* Định dạng nút Login */
+.login-btn {
+    background:o; /* Màu gradient */
+    border: none;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    padding: 10px 30px;
+    border-radius: 50rem !important; /* Bo tròn pill */
+    transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #764ba2 0%, #667eea 100%);
+}
+
+/* Định dạng Footer */
+.login-form-card .card-footer {
+    background-color: #fff;
+    border-top: 1px solid #eee;
+    padding: 1rem 1.5rem;
+}/* === CART VIEW GENERAL STYLES === */
+
+/* Tối ưu hóa chiều rộng Input/Quantity Control */
+.quantity-control {
+    width: 110px !important; /* Giảm chiều rộng cho gọn hơn */
+    margin: 0 auto;
+}
+
+/* Định nghĩa màu và font cho tổng cộng */
+.card-footer h4 span.text-success {
+    font-size: 1.5rem !important;
+    letter-spacing: 0.5px;
+}
+
+
+/* === BẢNG VÀ CHUẨN HÓA DÒNG === */
+
+/* Xóa viền trên thẻ <img> để tránh xung đột với table */
+.card-body img {
+    border: 1px solid #e9ecef; 
+}
+
+/* Định dạng tiêu đề cột (Thead) */
+.table thead th {
+    background-color: #f8f9fa !important; /* Nền xám nhạt */
+    color: #495057;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-bottom: 2px solid #dee2e6 !important;
+    padding-top: 12px;
+    padding-bottom: 12px;
+}
+
+/* Định dạng dòng sản phẩm */
+.table tbody tr {
+    transition: background-color 0.3s ease;
+}
+.table tbody tr:hover {
+    background-color: #f8f9fa !important; /* Dòng sáng hơn khi hover */
+}
+
+/* Định dạng các ô dữ liệu (TD) */
+.table tbody td {
+    padding-top: 15px;
+    padding-bottom: 15px;
+    vertical-align: middle; /* Căn giữa theo chiều dọc */
+    font-size: 1rem;
+}
+
+
+/* === BỘ ĐIỀU KHIỂN SỐ LƯỢNG (QTY) === */
+
+.qty-input {
+    width: 40px !important; /* Giảm width input */
+    height: 34px !important; /* Chuẩn hóa chiều cao */
+    padding: 0 2px !important;
+    font-weight: 600;
+}
+
+.qty-btn {
+    width: 35px !important;
+    height: 34px !important;
+    font-size: 0.9rem !important;
+    border-color: #ced4da !important;
+}
+
+/* Hiệu ứng focus cho Input */
+.qty-input:focus {
+    border-color: #667eea !important;
+    box-shadow: 0 0 0 0.15rem rgba(102, 126, 234, 0.25);
+    z-index: 10;
+}
+
+/* Nút Xóa (Thùng rác) */
+.btn-outline-danger {
+    transition: all 0.3s ease;
+}
+.btn-outline-danger:hover {
+    color: white !important;
+    background-color: #dc3545 !important;
+    border-color: #dc3545 !important;
+}
+
+
+/* === NÚT THANH TOÁN CUỐI CÙNG === */
+
+.checkout-btn {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important; 
+    border: none !important;
+    padding: 10px 25px !important;
+    border-radius: 50rem !important;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.checkout-btn:hover {
+    box-shadow: 0 6px 15px rgba(102, 126, 234, 0.4);
+    transform: translateY(-1px);
+} /* Tăng độ nổi bật của Card Giỏ hàng */
+.card-header.category-header {
+    font-size: 1.35rem !important;
+    padding: 1.25rem 1.5rem !important;
+}
+
+/* Định dạng bảng */
+.table thead th {
+    background-color: #f8f9fa !important;
+    color: #495057;
+    font-weight: 700 !important;
+    font-size: 0.95rem;
+    border-bottom: 3px solid #dee2e6 !important; /* Viền đậm hơn */
+    padding-top: 14px;
+    padding-bottom: 14px;
+}
+
+/* Dòng sản phẩm và hiệu ứng hover */
+.table tbody tr {
+    transition: background-color 0.2s ease;
+    border-bottom: 1px solid #eee; /* Đường phân cách mỏng */
+}
+.table tbody tr:hover {
+    background-color: #fcfcfc !important; 
+    box-shadow: 0 1px 5px rgba(102, 126, 234, 0.05); /* Bóng đổ nhẹ màu tím */
+}
+
+/* Căn giữa dọc cho các ô */
+.table tbody td {
+    vertical-align: middle; 
+    padding-top: 15px;
+    padding-bottom: 15px;
+    font-size: 1rem;
+}

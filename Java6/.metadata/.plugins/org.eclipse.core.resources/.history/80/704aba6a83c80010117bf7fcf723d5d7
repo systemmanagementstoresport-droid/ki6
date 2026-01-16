@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chỉnh Sửa Sản Phẩm</title>
+</head>
+<body>
+
+<div class="panel panel-primary">
+    <div class="panel-heading">
+        <h3 class="panel-title">⭐ Chỉnh Sửa Thông Tin Sản Phẩm</h3>
+    </div>
+    <div class="panel-body">
+        <div class="row">
+            <div class="col-sm-4 text-center">
+                <div class="thumbnail">
+                    <label for="image">
+                        <img ng-src="{{'/assets/images/'+form.image}}" alt="{{form.name}}" 
+                            style="width: 100%; height: 250px; object-fit: contain; border: 1px solid #ddd; padding: 5px;">
+                    </label>
+                    <div class="caption">
+                        <h4>Ảnh Sản Phẩm</h4>
+                        <input type="file" class="form-control" id="image"
+                            onchange="angular.element(this).scope().imageChanged(this.files)">
+                        <small class="text-muted">Chọn ảnh mới để thay đổi</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-sm-8">
+                <div class="row">
+                    <div class="form-group col-sm-6">
+                        <label>Tên Sản Phẩm</label>
+                        <input ng-model="form.name" class="form-control" placeholder="Nhập tên sản phẩm">
+                    </div>
+                    <div class="form-group col-sm-6">
+                        <label>Giá (VNĐ)</label>
+                        <input ng-model="form.price" class="form-control" type="number" min="0" placeholder="0.00">
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group col-sm-6">
+                        <label>Danh Mục</label>
+                        <select ng-model="form.category.id" class="form-control">
+                            <option value="">-- Chọn Danh Mục --</option>
+                            <option ng-repeat="c in categories" ng-value="c.id">{{c.name}}</option>
+                        </select>
+                    </div>
+                    <div class="form-group col-sm-6">
+                        <label>Ngày Tạo</label>
+                        <input ng-model="form.createDate" type="date" class="form-control">
+                    </div>
+                </div>
+                
+                <div class="row">
+                    <div class="form-group col-sm-12">
+                        <label>Trạng Thái Hiện Có</label>
+                        <div class="form-control" style="height: auto;">
+                            <label class="radio-inline">
+                                <input ng-model="form.available" ng-value="true" name="available" type="radio">
+                                <span class="text-success">✅ Có Hàng</span>
+                            </label>
+                            <label class="radio-inline">
+                                <input ng-model="form.available" ng-value="false" name="available" type="radio">
+                                <span class="text-danger">❌ Hết Hàng</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="panel-footer text-center">
+        <div class="btn-group">
+            <button ng-click="create()" ng-disabled="form.id" class="btn btn-primary btn-lg">
+                <i class="glyphicon glyphicon-plus"></i> <strong>Tạo Mới</strong>
+            </button>
+            <button ng-click="update()" ng-disabled="!form.id" class="btn btn-success btn-lg">
+                <i class="glyphicon glyphicon-save"></i> <strong>Cập Nhật</strong>
+            </button>
+        </div>
+        
+        <div class="btn-group pull-right">
+            <button ng-click="reset()" class="btn btn-info">
+                <i class="glyphicon glyphicon-refresh"></i> Đặt Lại
+            </button>
+            <button ng-click="delete(form)" ng-disabled="!form.id" class="btn btn-danger">
+                <i class="glyphicon glyphicon-trash"></i> Xóa
+            </button>
+        </div>
+        <div class="clearfix"></div>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,21 @@
+package com.poly.model;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.OneToMany;
+import lombok.AllArgsConstructor;
+import lombok.NoArgsConstructor;
+
+import java.util.List;
+
+@Entity
+@AllArgsConstructor
+@NoArgsConstructor
+public class Positions {
+    @Id
+    Integer id;
+    String name;
+    
+    @OneToMany(mappedBy = "position")
+    private List<Developer> developers; // Nếu bạn cần theo dõi các Developer thuộc vị trí này
+}

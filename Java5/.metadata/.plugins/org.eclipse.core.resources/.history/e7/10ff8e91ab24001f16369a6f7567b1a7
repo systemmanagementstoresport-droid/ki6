@@ -1,0 +1,25 @@
+package com.poly.config;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Configurable;
+import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
+import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
+
+import com.poly.service.GlobalInterceptor;
+
+import com.poly.service.AuthInterceptor;
+
+@Configurable
+public class InterceptorConfig implements WebMvcConfigurer {
+	@Autowired
+	GlobalInterceptor global;
+	@Autowired
+
+public void addinterceptors(InterceptorRegistry registry) {
+	registry.addInterceptor(global)
+	.addPathPatterns("/**")
+	.excludePathPatterns("/assets/**");
+
+
+}
+

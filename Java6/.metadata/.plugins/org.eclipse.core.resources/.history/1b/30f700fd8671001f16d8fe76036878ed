@@ -1,0 +1,31 @@
+package com.fpoly.ps32435_internship.service;
+
+import com.fpoly.ps32435_internship.dao.DeveloperRepository;
+import com.fpoly.ps32435_internship.entity.Developer;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class DeveloperService {
+
+    @Autowired
+    private DeveloperRepository developerRepository;
+
+    // Lấy danh sách tất cả lập trình viên
+    public List<Developer> getAllDevelopers() {
+        return developerRepository.findAll();
+    }
+
+    // Lưu lập trình viên mới
+    public void saveDeveloper(Developer developer) {
+        developerRepository.save(developer);
+    }
+
+    // Xóa lập trình viên
+    public void deleteDeveloper(Long id) {
+        developerRepository.deleteById(id);
+    }
+}
+

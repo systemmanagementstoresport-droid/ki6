@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Rename type &apos;poly.store.service.OrderSerice&apos; to &apos;OrderDetailSerice&apos;&#x0D;&#x0A;- Original project: &apos;J6D8&apos;&#x0D;&#x0A;- Original element: &apos;poly.store.service.OrderSerice&apos;&#x0D;&#x0A;- Renamed element: &apos;poly.store.service.OrderDetailSerice&apos;&#x0D;&#x0A;- Update references to refactored element&#x0D;&#x0A;- Update fully qualified names in &apos;*&apos; files&#x0D;&#x0A;- Update textual occurrences in comments and strings" description="Rename type &apos;OrderSerice&apos;" flags="589830" id="org.eclipse.jdt.ui.rename.type" input="/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;poly.store.service{OrderSerice.java[OrderSerice" matchStrategy="1" name="OrderDetailSerice" patterns="*" qualified="true" references="true" similarDeclarations="false" stamp="1763789633246" textual="true" version="1.0"/>
+</session>

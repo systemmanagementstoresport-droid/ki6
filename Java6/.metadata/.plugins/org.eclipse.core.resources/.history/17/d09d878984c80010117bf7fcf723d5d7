@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <title>Java 6 Store Administration</title>
+    
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
+    
+    <style>
+       /* Reset body padding for fixed navbar */
+body {
+    padding-top: 50px; /* Bằng chiều cao của navbar-fixed-top */
+    background-color: #f7f7f7; /* Nền nhẹ nhàng cho admin */
+}
+
+/* --- Sidebar Styling (Menu) --- */
+.sidebar {
+    position: fixed;
+    top: 50px; /* Dưới Navbar */
+    bottom: 0;
+    left: 0;
+    z-index: 1000;
+    display: block;
+    padding: 20px 0;
+    overflow-x: hidden;
+    overflow-y: auto; /* Bật cuộn nếu menu dài */
+    background-color: #2c3e50; /* Màu nền Sidebar */
+    border-right: 1px solid #34495e;
+}
+
+/* Styling cho các mục trong Menu (Đoạn này áp dụng cho _menu.html) */
+.sidebar .nav {
+    margin-bottom: 20px;
+}
+
+.sidebar .nav > li > a {
+    color: #ecf0f1; /* Màu chữ menu */
+    font-weight: 500;
+    padding: 10px 15px;
+    border-left: 5px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.sidebar .nav > li > a:hover,
+.sidebar .nav > li.active > a {
+    color: #ffffff;
+    background-color: #34495e; /* Màu khi hover/active */
+    border-left-color: #3498db; /* Thanh màu xanh nổi bật */
+}
+
+.sidebar .nav > li > a .glyphicon {
+    margin-right: 10px;
+}
+
+/* --- Main Content Area --- */
+.main {
+    padding: 20px;
+    min-height: calc(100vh - 50px); /* Đảm bảo chiều cao tối thiểu cho nội dung */
+}
+
+.page-header {
+    margin-top: 0;
+    padding-bottom: 9px;
+    margin: 40px 0 20px;
+    border-bottom: 1px solid #eee;
+    color: #34495e;
+}
+
+/* --- Footer Styling --- */
+.admin-footer {
+    padding: 15px;
+    background-color: #2c3e50;
+    color: #ecf0f1;
+    border-top: 1px solid #34495e;
+    font-size: 0.9em;
+    position: relative;
+    z-index: 100;
+}
+
+
+.ng-view {
+    padding: 15px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    min-height: 70vh; /* Để nội dung có chiều cao tối thiểu */
+}
+
+/* Overriding default alert/header styling for success */
+header .alert-success {
+    background-color: #2ecc71;
+    border-color: #27ae60;
+    color: white;
+    font-weight: bold;
+}
+    </style>
+</head>
+<body ng-app="app">
+    <nav class="navbar navbar-inverse navbar-fixed-top">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <a class="navbar-brand" href="#!/">
+                    <span class="glyphicon glyphicon-wrench"></span> **ADMIN DASHBOARD**
+                </a>
+            </div>
+            <div id="navbar" class="navbar-collapse collapse">
+                <ul class="nav navbar-nav navbar-right">
+                    <li><a href="#">Chào, Admin!</a></li>
+                    <li><a href="#"><span class="glyphicon glyphicon-log-out"></span> Đăng Xuất</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid" id="main-content-wrapper">
+        <div class="row">
+            <div class="col-sm-3 col-md-2 sidebar">
+                <div ng-include="'/assets/admin/_menu.html'"></div>
+            </div>
+
+            <div class="col-sm-9 col-sm-offset-3 col-md-10 col-md-offset-2 main">
+                <h1 class="page-header">Quản Lý Hệ Thống</h1>
+                
+                <main>
+                    <div ng-view class="ng-view"></div>
+                </main>
+            </div>
+        </div>
+    </div>
+
+    <footer class="admin-footer">
+        <div class="text-center">
+            <h3>FPT Polytechnic &copy; 2021. All rights reserved.</h3>
+        </div>
+    </footer>
+    
+    <script src="/assets/admin/js/admin-app.js"></script>
+    <script src="/assets/admin/js/product-ctrl.js"></script>
+    <script src="/assets/admin/js/authority-ctrl.js"></script>
+</body>
+</html>

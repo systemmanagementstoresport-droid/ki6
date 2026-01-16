@@ -1,0 +1,22 @@
+package com.poly.entity;
+
+import org.springframework.boot.autoconfigure.AutoConfiguration;
+
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import lombok.AllArgsConstructor;
+import lombok.Data;
+import lombok.NoArgsConstructor;
+
+@Entity
+@Data
+@AllArgsConstructor
+@NoArgsConstructor
+public class students {
+	@Id
+	Integer id;
+	Integer creadit_earned;
+	String fullname;
+	Integer specializations_id;
+	
+}

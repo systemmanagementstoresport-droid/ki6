@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danh Sách Sản Phẩm</title>
+    <style>
+   
+
+        .panel {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            overflow: hidden;
+            margin: 0 auto;
+            max-width: 100%;
+        }
+
+        .panel-default {
+            border: 1px solid #e0e6ed;
+        }
+
+        .panel-heading {
+            padding: 20px 25px;
+            border-bottom: 2px solid #f0f3f7;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .panel-title {
+            margin: 0;
+            font-size: 20px;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 0.5px;
+        }
+
+        .table-responsive {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 0;
+        }
+
+        .table-hover tbody tr:hover {
+            background-color: #f8f9fc;
+            transition: background-color 0.2s ease;
+        }
+
+        .table-bordered {
+            border: 1px solid #e0e6ed;
+        }
+
+        thead.bg-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        thead th {
+            padding: 16px 12px;
+            color: white;
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 13px;
+            letter-spacing: 0.5px;
+            border: none;
+            white-space: nowrap;
+        }
+
+        tbody td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #e0e6ed;
+            font-size: 14px;
+            color: #4a5568;
+            vertical-align: middle;
+        }
+
+        .text-right {
+            text-align: right;
+        }
+
+        .text-center {
+            text-align: center;
+        }
+
+        .text-muted {
+            color: #a0aec0;
+            font-style: italic;
+        }
+
+        .label {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+        }
+
+        .label-success {
+            background: #e6fffa;
+            color: #047857;
+            border: 1px solid #10b981;
+        }
+
+        .label-danger {
+            background: #fee;
+            color: #dc2626;
+            border: 1px solid #ef4444;
+        }
+
+        .btn-group {
+            display: inline-flex;
+            gap: 6px;
+        }
+
+        .btn {
+            padding: 8px 14px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-warning {
+            background: #fbbf24;
+            color: white;
+        }
+
+        .btn-warning:hover {
+            background: #f59e0b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(251, 191, 36, 0.4);
+        }
+
+        .btn-danger {
+            background: #ef4444;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.4);
+        }
+
+        .btn-default {
+            background: white;
+            color: #4a5568;
+            border: 1px solid #e0e6ed;
+            padding: 10px 18px;
+        }
+
+        .btn-default:hover:not(:disabled) {
+            background: #f8f9fc;
+            border-color: #667eea;
+            color: #667eea;
+        }
+
+        .btn-default:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .glyphicon {
+            font-style: normal;
+            font-size: 14px;
+        }
+
+        .glyphicon-edit:before {
+            content: "✏️";
+        }
+
+        .glyphicon-trash:before {
+            content: "🗑️";
+        }
+
+        .glyphicon-step-backward:before {
+            content: "⏮️";
+        }
+
+        .glyphicon-chevron-left:before {
+            content: "◀️";
+        }
+
+        .glyphicon-chevron-right:before {
+            content: "▶️";
+        }
+
+        .glyphicon-step-forward:before {
+            content: "⏭️";
+        }
+
+        .panel-footer {
+            padding: 20px 25px;
+            background: #f8f9fc;
+            border-top: 1px solid #e0e6ed;
+        }
+
+        .pagination {
+            list-style: none;
+            display: flex;
+            gap: 8px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 0;
+        }
+
+        .pagination li {
+            display: inline-block;
+        }
+
+        .pagination li.active a {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .pagination li.disabled button {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .panel-heading {
+                padding: 15px;
+            }
+
+            .panel-title {
+                font-size: 16px;
+            }
+
+            thead th {
+                padding: 12px 8px;
+                font-size: 11px;
+            }
+
+            tbody td {
+                padding: 10px 8px;
+                font-size: 13px;
+            }
+
+            .btn {
+                padding: 6px 10px;
+                font-size: 12px;
+            }
+
+            .btn-default {
+                padding: 8px 12px;
+                font-size: 12px;
+            }
+
+            .pagination {
+                gap: 4px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="panel panel-default" ng-if="items">
+	<div class="panel-heading">
+		<h3 class="panel-title">📦 DANH SÁCH SẢN PHẨM</h3>
+	</div>
+
+	<div class="table-responsive">
+		<table class="table table-hover table-bordered">
+			<thead class="bg-primary" style="color: white; font-weight: bold; text-transform: uppercase;">
+				<tr>
+					<th>ID</th>
+					<th>Tên Sản Phẩm</th>
+					<th class="text-right">Giá</th>
+					<th>Ngày Tạo</th>
+					<th>Ảnh</th>
+					<th>Danh Mục</th>
+					<th class="text-center">Trạng Thái</th>
+					<th class="text-center">Hành Động</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr ng-repeat="item in pager.items">
+					<td>{{item.id}}</td>
+					<td>{{item.name}}</td>
+					<td class="text-right">{{item.price | number : 0}} VNĐ</td>
+					<td>{{item.createDate | date : 'dd/MM/yyyy'}}</td>
+					<td class="text-center">
+                        <img ng-if="item.image" ng-src="/images/products/{{item.image}}"
+                            alt="{{item.name}}"
+                            style="width: 50px; height: 50px; object-fit: cover; border-radius: 4px;">
+                        <span ng-if="!item.image" class="text-muted">Không có ảnh</span>
+                    </td>
+					<td>{{item.category.name}}</td>
+					<td class="text-center">
+                        <span ng-if="item.available" class="label label-success">✅ Có Hàng</span>
+                        <span ng-if="!item.available" class="label label-danger">❌ Hết Hàng</span>
+                    </td>
+					<td class="text-center">
+						<div class="btn-group btn-group-sm">
+							<a ng-click="edit(item)" href="" class="btn btn-warning" title="Chỉnh sửa">
+                                <b class="glyphicon glyphicon-edit"></b>
+							</a>
+                            <a ng-click="delete(item)" href="" class="btn btn-danger" title="Xóa">
+                                <b class="glyphicon glyphicon-trash"></b>
+							</a>
+						</div>
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+
+	<div class="panel-footer text-center">
+        <ul class="pagination" style="margin: 0;">
+            <li ng-class="{disabled: pager.page == 0}">
+                <button ng-click="pager.first()" class="btn btn-default">
+                    <span class="glyphicon glyphicon-step-backward"></span> Đầu
+                </button>
+            </li>
+            <li ng-class="{disabled: pager.page == 0}">
+                <button ng-click="pager.prev()" class="btn btn-default">
+                    <span class="glyphicon glyphicon-chevron-left"></span> Trước
+                </button>
+            </li>
+
+            <li class="active">
+                <a href="#">Trang {{pager.page + 1}} / {{pager.count}}</a>
+            </li>
+
+            <li ng-class="{disabled: pager.page == pager.count - 1}">
+                <button ng-click="pager.next()" class="btn btn-default">
+                    Kế Tiếp <span class="glyphicon glyphicon-chevron-right"></span>
+                </button>
+            </li>
+            <li ng-class="{disabled: pager.page == pager.count - 1}">
+                <button ng-click="pager.last()" class="btn btn-default">
+                    Cuối <span class="glyphicon glyphicon-step-forward"></span>
+                </button>
+            </li>
+        </ul>
+	</div>
+</div>
+
+</body>
+</html>

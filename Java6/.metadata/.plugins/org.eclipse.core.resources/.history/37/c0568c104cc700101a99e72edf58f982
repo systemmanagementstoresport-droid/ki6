@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"  th:fragment="dynamic(main)">
+<head>
+	<meta charset="utf-8">
+	<title>Java 6 Store</title>
+	
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+	<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
+	<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
+	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+	
+	<!--User-defined Scripts-->
+	<link th:href="@{/assets/css/shopping-cart-app.css}" rel="stylesheet"/>
+	<script th:src="@{/assets/js/shopping-cart-app.js}"></script>
+</head>
+<style>
+/* ===== RESET & GENERAL STYLES ===== */
+* {
+	margin: 0;
+	padding: 0;
+	box-sizing: border-box;
+}
+
+body {
+	font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+	background-color: #f5f7fa;
+	color: #333;
+	line-height: 1.6;
+}
+
+.container {
+	max-width: 1200px !important;
+	margin: 0 auto !important;
+	padding: 0 20px !important;
+	display: flex !important;
+	flex-direction: column !important;
+	min-height: 100vh !important;
+}
+
+/* ===== HEADER ===== */
+header.row {
+	margin: 0 !important;
+	padding: 25px 0 !important;
+	background: white;
+	border-bottom: 1px solid #e5e5e5;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+header.row h2 {
+	margin: 0 !important;
+	font-size: 28px !important;
+	font-weight: 700 !important;
+	color: #2c3e50 !important;
+	background: transparent !important;
+	border: none !important;
+	padding: 0 !important;
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+header.row h2 b {
+	font-size: 32px;
+	color: #667eea;
+}
+
+/* ===== NAVIGATION ===== */
+.row nav {
+	margin: 0 !important;
+	padding: 0 !important;
+	background: white;
+	border-bottom: 1px solid #f0f0f0;
+	box-shadow: 0 2px 4px rgba(0, 0, 0, 0.03);
+}
+
+nav ul.nav {
+	margin: 0 !important;
+	padding: 0 !important;
+	display: flex;
+	gap: 0;
+	align-items: center;
+	height: 60px;
+}
+
+nav ul.nav li {
+	height: 100%;
+	display: flex;
+	align-items: center;
+}
+
+nav ul.nav li a {
+	color: #555;
+	padding: 0 22px !important;
+	height: 100%;
+	display: flex;
+	align-items: center;
+	font-weight: 500;
+	font-size: 14px;
+	transition: all 0.3s ease;
+	position: relative;
+	text-decoration: none !important;
+}
+
+nav ul.nav li a::after {
+	content: '';
+	position: absolute;
+	bottom: 0;
+	left: 0;
+	width: 0;
+	height: 3px;
+	background: #667eea;
+	transition: width 0.3s ease;
+}
+
+nav ul.nav li a:hover {
+	color: #667eea;
+	background-color: rgba(102, 126, 234, 0.05);
+}
+
+nav ul.nav li a:hover::after {
+	width: 100%;
+}
+
+/* ===== MAIN CONTENT AREA ===== */
+.row:has(article.col-sm-9) {
+	margin: 30px 0 !important;
+	padding: 0 !important;
+	gap: 30px;
+	display: grid !important;
+	grid-template-columns: 1fr 320px;
+}
+
+/* ===== ARTICLE (MAIN CONTENT) ===== */
+article.col-sm-9 {
+	width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	background: white;
+	border-radius: 12px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+	padding: 30px !important;
+}
+
+article.col-sm-9 main.row {
+	margin: 0 !important;
+	padding: 0 !important;
+	width: 100% !important;
+}
+
+/* ===== ASIDE (SIDEBAR) ===== */
+aside.col-sm-3 {
+	width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	display: flex !important;
+	flex-direction: column;
+	gap: 20px;
+}
+
+aside.col-sm-3 .row {
+	margin: 0 !important;
+	padding: 0 !important;
+	display: flex !important;
+	flex-direction: column;
+	gap: 20px;
+	width: 100% !important;
+	font-variant: normal !important;
+}
+
+aside.col-sm-3 > div > div {
+	background: white;
+	border-radius: 12px;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+	padding: 20px;
+	margin: 0 !important;
+}
+
+aside.col-sm-3 h3,
+aside.col-sm-3 h4 {
+	font-size: 16px !important;
+	font-weight: 600 !important;
+	color: #2c3e50 !important;
+	margin-bottom: 15px !important;
+	padding-bottom: 12px;
+	border-bottom: 2px solid #f0f0f0;
+}
+
+/* ===== FOOTER ===== */
+footer.row {
+	margin: 40px 0 0 0 !important;
+	padding: 40px 0 !important;
+	background: #2c3e50;
+	border-top: 1px solid #1a252f;
+	margin-top: auto !important;
+}
+
+footer.row .panel {
+	background: transparent !important;
+	border: none !important;
+	box-shadow: none !important;
+	margin: 0 !important;
+}
+
+footer.row .panel-body {
+	padding: 0 !important;
+	color: white;
+	text-align: center;
+}
+
+footer.row .panel-body h4 {
+	color: white !important;
+	font-size: 14px !important;
+	font-weight: 500 !important;
+	letter-spacing: 0.5px;
+	opacity: 0.9;
+	margin: 0 !important;
+}
+
+/* ===== BOOTSTRAP OVERRIDES ===== */
+.alert {
+	border: none !important;
+	border-radius: 8px !important;
+}
+
+.glyphicon {
+	margin-right: 8px !important;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+	.container {
+		padding: 0 15px !important;
+	}
+
+	.row:has(article.col-sm-9) {
+		grid-template-columns: 1fr !important;
+		margin: 20px 0 !important;
+	}
+
+	article.col-sm-9 {
+		padding: 20px !important;
+	}
+
+	aside.col-sm-3 {
+		width: 100% !important;
+	}
+
+	nav ul.nav li a {
+		padding: 0 15px !important;
+		font-size: 13px;
+	}
+
+	header.row h2 {
+		font-size: 22px !important;
+	}
+}
+
+@media (max-width: 480px) {
+	.container {
+		padding: 0 10px !important;
+	}
+
+	nav ul.nav li a {
+		padding: 0 10px !important;
+		font-size: 12px;
+	}
+
+	article.col-sm-9 {
+		padding: 15px !important;
+	}
+
+	header.row h2 {
+		font-size: 18px !important;
+	}
+}
+</style>
+<body class="container" ng-app="app" ng-controller="cart-ctrl">
+	<header class="row">
+		<h2 class="alert alert-success">
+			<b class="glyphicon glyphicon-education"></b>
+			Shopping Cart
+		</h2>
+	</header>
+	<div class="row">
+		<nav th:replace="~{/layout/_menu}"></nav>
+	</div>
+	<div class="row">
+		<article class="col-sm-9">
+			<main class="row" th:insert="${main}"></main>
+		</article>
+		<aside class="col-sm-3" style="font-variant: small-caps;">
+			<div class="row" style="padding-left: 20px;">
+				<div th:replace="~{/layout/_cart-info}"></div>
+				<div th:replace="~{/layout/_category}"></div>
+			</div>
+		</aside>
+	</div>
+	<footer class="row">
+        <div class="panel panel-default">
+            <div class="panel-body text-center">
+                <h4>&copy; 2021 by FPT Polytechnic. All rights reserved.</h4>
+            </div>
+        </div>
+	</footer>
+	<script th:src="@{/assets/js/shopping-cart-ctrl.js}"></script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+package com.poly.service;
+
+import org.springframework.stereotype.Service;
+
+import com.poly.model.MailInfo;
+
+import jakarta.mail.MessagingException;
+
+@Service
+public class MailerServiceimpl implements Mailer {
+
+	@Override
+	public void send(MailInfo mail) throws MessagingException {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void send(String to, String subject, String body) throws MessagingException {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void queue(MailInfo mail) {
+		// TODO Auto-generated method stub
+		
+	}
+
+	@Override
+	public void queue(String to, String subject, String body) {
+		// TODO Auto-generated method stub
+		
+	}
+
+}

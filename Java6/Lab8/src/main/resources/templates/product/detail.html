@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns="http://www.thymeleaf.org"
+      th:replace="~{/layout/index :: dynamic(~{::main})}">
+<head>
+    <link rel="stylesheet" type="text/css" href="styles.css">
+</head>
+<body>
+    <main th:object="${item}" class="poly-item-detail">
+        <div class="product-container">
+            <div class="product-image">
+                <img th:src="@{|/assets/images/${item.image}|}" alt="Product Image">
+            </div>
+            <div class="product-details">
+                <ul>
+                    <li class="product-name" th:text="*{name}"></li>
+                    <li class="product-price">
+                        <span th:text="*{price}"></span><span class="currency-symbol">$</span>
+                    </li>
+                    <li class="product-date" th:text="*{createDate}"></li>
+                    <li class="product-category" th:text="*{category.name}"></li>
+                    
+                </ul>
+                <button th:attr="ng-click=@{|cart.add(${item.id})|}" class="btn btn-success">
+                    <i class="bi bi-cart4"></i> Buy Now
+                </button>
+                
+            </div>
+            
+        </div>
+        <div class="related-products">
+            <div class="panel panel-primary">
+                <div class="panel-heading">HÀNG CÙNG LOẠI</div>
+                <div class="panel-body">
+                    <ul>
+                        <li th:each="p:*{category.products}">
+                            <a th:href="@{|/product/detail/${p.id}|}" th:text="${p.name}"></a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+</body>
+</html>

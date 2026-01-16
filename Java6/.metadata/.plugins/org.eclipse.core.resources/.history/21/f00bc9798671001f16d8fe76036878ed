@@ -1,0 +1,13 @@
+package com.fpoly.ps32435_internship;
+
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class Ps32435InternshipApplication {
+
+    public static void main(String[] args) {
+        SpringApplication.run(Ps32435InternshipApplication.class, args);
+    }
+
+}

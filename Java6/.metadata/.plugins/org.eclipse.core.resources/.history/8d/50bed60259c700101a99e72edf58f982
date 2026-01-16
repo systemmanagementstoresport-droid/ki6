@@ -1,0 +1,18 @@
+package poly.store.dao;
+
+import java.util.List;
+import java.util.Optional; // Bắt buộc phải thêm import này
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Query;
+
+import poly.store.entity.Order;
+
+public interface OrderDAO extends JpaRepository<Order, Long>{
+    
+    @Query("SELECT o FROM Order o WHERE o.account.username=?1")
+    List<Order> findByUsername(String username);
+
+    // PHƯƠNG THỨC FIX LỖI LAZY LOADING
+    @Query("SELECT o FROM Order o LEFT JOIN FETCH o.orderDetails WHERE o.id = ?1")
+    Optional<Order> findByIdWithDetails(Long id);
+}

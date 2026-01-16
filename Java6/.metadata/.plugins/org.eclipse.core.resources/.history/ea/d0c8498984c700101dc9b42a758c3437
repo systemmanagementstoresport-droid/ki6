@@ -1,0 +1,38 @@
+<div xmlns:th="http://www.thymeleaf.org" th:replace="~{/layout/index :: dynamic (~{::main})}">
+    <main class="container py-4">
+        <div class="row">
+            
+            <div class="col-md-7 order-2 order-md-1">
+                <div class="panel panel-primary checkout-panel">
+                    <div class="panel-heading">THÔNG TIN ĐẶT HÀNG</div>
+                    <div class="panel-body">
+                        <div class="row">
+                            <div class="form-group col-sm-6">
+                                <div>Người mua:</div>
+                                <div class="form-control">{{$auth.user.fullname}} ({{$auth.user.email}})</div>
+                            </div>
+                            <div class="form-group col-sm-6">
+                                <div>Ngày đặt:</div>
+                                <div class="form-control">{{order.createDate | date : 'dd-MM-yyyy'}}</div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="form-group col-sm-12">
+                                <div>Địa chỉ giao hàng:</div>
+                                <textarea ng-model="order.address" class="form-control"></textarea>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="panel-footer text-right">
+                        <button ng-click="order.purchase()" class="btn btn-success checkout-btn-purchase">HOÀN TẤT ĐẶT HÀNG</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-5 order-1 order-md-2 mb-4">
+                <div th:replace="~{/cart/view :: cart_frag}"></div> 
+            </div>
+            
+        </div>
+        </main>
+</div>

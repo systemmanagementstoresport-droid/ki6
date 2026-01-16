@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="adminApp">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Modern Admin Dashboard</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <!-- Load Heroicons for modern icons -->
+    <script src="https://cdn.jsdelivr.net/npm/heroicons@latest"></script>
+    <style>
+        :root {
+            --sidebar-width: 16rem; /* 256px */
+            --primary-color: #10b981; /* Emerald 500 */
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* Gray 100 */
+            min-height: 100vh;
+        }
+        /* Custom scrollbar for sidebar */
+        .sidebar {
+            scrollbar-width: thin;
+            scrollbar-color: #4b5563 #1f2937;
+        }
+        .sidebar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .sidebar::-webkit-scrollbar-thumb {
+            background-color: #4b5563; /* Gray 600 */
+            border-radius: 10px;
+        }
+        .sidebar::-webkit-scrollbar-track {
+            background: #1f2937; /* Dark background */
+        }
+        /* Hide sidebar on small screens */
+        @media (max-width: 1023px) {
+            .sidebar-desktop {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease-in-out;
+            }
+            .content {
+                margin-left: 0 !important;
+            }
+        }
+        /* Show sidebar when active (for mobile toggle) */
+        .sidebar-desktop.active {
+            transform: translateX(0%);
+        }
+        .ng-view-container {
+            min-height: 70vh;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- Mobile Menu Button -->
+    <div id="mobile-menu-toggle" class="lg:hidden fixed top-4 left-4 z-40 p-2 bg-white rounded-lg shadow-md cursor-pointer">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+        </svg>
+    </div>
+
+    <!-- 1. Sidebar -->
+    <aside id="sidebar" class="sidebar sidebar-desktop fixed inset-y-0 left-0 z-30 w-64 bg-gray-900 overflow-y-auto transform -translate-x-full lg:translate-x-0 transition duration-300 ease-in-out shadow-2xl">
+        <div class="px-6 py-6 border-b border-gray-800">
+            <a href="#" class="flex items-center space-x-2 text-2xl font-extrabold text-white">
+                <svg class="w-8 h-8 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L12 20l2.25-3M12 15V4"></path></svg>
+                <span>Admin Panel</span>
+            </a>
+        </div>
+
+        <nav class="mt-4 space-y-2 px-4">
+            <!-- Dashboard -->
+            <a href="#!dashboard" class="flex items-center px-4 py-3 text-sm font-medium text-white bg-gray-800 rounded-lg shadow-lg" aria-current="page">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                Dashboard
+            </a>
+            <!-- Products -->
+            <a href="#!product" class="flex items-center px-4 py-3 text-sm font-medium text-gray-400 hover:bg-gray-800 hover:text-white rounded-lg transition duration-150 ease-in-out">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
+                Products
+            </a>
+            <!-- Categories -->
+            <a href="#!category" class="flex items-center px-4 py-3 text-sm font-medium text-gray-400 hover:bg-gray-800 hover:text-white rounded-lg transition duration-150 ease-in-out">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c1.104 0 2 .896 2 2v2m-6 0h.01M17 3h-5M3 7h18M3 7v10a2 2 0 002 2h14a2 2 0 002-2V7M3 7v2m18-2v2"></path></svg>
+                Categories
+            </a>
+            <!-- Orders -->
+            <a href="#!orders" class="flex items-center px-4 py-3 text-sm font-medium text-gray-400 hover:bg-gray-800 hover:text-white rounded-lg transition duration-150 ease-in-out">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M12 16h.01"></path></svg>
+                Orders
+            </a>
+            <!-- Users -->
+            <a href="#!users" class="flex items-center px-4 py-3 text-sm font-medium text-gray-400 hover:bg-gray-800 hover:text-white rounded-lg transition duration-150 ease-in-out">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20v-2m0 2h-2m-2-3.143C11.536 17.5 9.873 17.5 8 17.5a4.5 4.5 0 01-4.5-4.5v-2A4.5 4.5 0 017 6.5"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 12a4 4 0 100-8 4 4 0 000 8z"></path></svg>
+                Users
+            </a>
+             <!-- Authorizing -->
+            <a href="#!authorize" class="flex items-center px-4 py-3 text-sm font-medium text-gray-400 hover:bg-gray-800 hover:text-white rounded-lg transition duration-150 ease-in-out">
+                <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a12.004 12.004 0 00-8.54 3.018m16.088 2.016A12 12 0 012.87 18.016a12.004 12.004 0 008.54 3.018m-1.789-2.883a8.976 8.976 0 00-1.047.854M17.766 16.536a8.976 8.976 0 001.047-.854"></path></svg>
+                Authorizing
+            </a>
+        </nav>
+
+        <div class="p-6 mt-10">
+             <div class="bg-gray-800 p-4 rounded-xl text-center">
+                <p class="text-sm text-gray-400">System Status:</p>
+                <div class="mt-2 flex items-center justify-center space-x-2">
+                    <span class="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse"></span>
+                    <span class="text-xs font-semibold text-emerald-400">Online & Active</span>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- 2. Main Content -->
+    <main class="content lg:ml-64 p-4 md:p-8">
+        <!-- Top Header/Navbar -->
+        <div class="flex justify-between items-center mb-8 p-4 bg-white rounded-xl shadow-lg">
+            <h1 class="text-2xl font-bold text-gray-800">
+                <span class="hidden md:inline">Management </span>Dashboard
+            </h1>
+            <div class="flex items-center space-x-4">
+                <div class="text-gray-600 text-sm hidden sm:block">Welcome, Admin User</div>
+                <img class="h-10 w-10 rounded-full object-cover border-2 border-emerald-400" src="https://placehold.co/40x40/10b981/ffffff?text=AD" alt="User Avatar">
+            </div>
+        </div>
+
+        <!-- 3. Dashboard/Content Area (ng-view) -->
+        <div class="ng-view-container">
+            <!-- This is where Angular will load partial templates -->
+            <div class="ng-view">
+                <!-- Fallback content for the initial dashboard view -->
+              
+                
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="mt-12 pt-6 border-t border-gray-200 text-center">
+            <p class="text-sm text-gray-500 font-medium">FPT Polytechnic &copy; 2025. All rights reserved.</p>
+        </footer>
+    </main>
+
+    <!-- 4. JavaScript and Angular Setup -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
+
+    <script type="text/javascript">
+        // Angular App Initialization
+      
+
+        // Mobile Sidebar Toggle Logic
+        document.getElementById('mobile-menu-toggle').addEventListener('click', function() {
+            var sidebar = document.getElementById('sidebar');
+            var overlay = document.getElementById('sidebar-overlay');
+            sidebar.classList.toggle('active');
+
+            if (sidebar.classList.contains('active')) {
+                // Create overlay when sidebar is open
+                overlay = document.createElement('div');
+                overlay.id = 'sidebar-overlay';
+                overlay.className = 'fixed inset-0 bg-black opacity-50 z-20 lg:hidden';
+                document.body.appendChild(overlay);
+
+                overlay.addEventListener('click', function() {
+                    sidebar.classList.remove('active');
+                    overlay.remove();
+                });
+            } else if (overlay) {
+                 overlay.remove();
+            }
+        });
+
+        // Close sidebar after navigating on mobile
+        app.run(function($rootScope, $location) {
+            $rootScope.$on('$routeChangeSuccess', function() {
+                var sidebar = document.getElementById('sidebar');
+                var overlay = document.getElementById('sidebar-overlay');
+                if (window.innerWidth < 1024) { // Check for mobile/tablet screen
+                    sidebar.classList.remove('active');
+                    if (overlay) overlay.remove();
+                }
+            });
+        });
+
+    </script>
+</body>
+</html>

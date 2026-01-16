@@ -1,0 +1,134 @@
+<style>
+/* ===== CATEGORY PANEL ===== */
+.panel.panel-primary {
+	border: none !important;
+	background: white;
+	border-radius: 12px !important;
+	box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+	overflow: hidden;
+	margin: 0 !important;
+}
+
+.panel.panel-primary .panel-heading {
+	background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+	border: none !important;
+	padding: 18px 20px !important;
+	color: white !important;
+	font-size: 15px !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.3px;
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.panel.panel-primary .panel-heading b {
+	font-size: 16px;
+	color: white;
+}
+
+.panel.panel-primary .list-group {
+	border: none !important;
+	margin: 0 !important;
+	background: white;
+}
+
+.panel.panel-primary .list-group-item {
+	border: none !important;
+	border-bottom: 1px solid #f0f0f0 !important;
+	padding: 15px 20px !important;
+	color: #555 !important;
+	background: white !important;
+	font-size: 14px !important;
+	font-weight: 500;
+	transition: all 0.3s ease !important;
+	display: flex !important;
+	align-items: center;
+	gap: 12px;
+	cursor: pointer;
+	position: relative;
+}
+
+.panel.panel-primary .list-group-item:last-child {
+	border-bottom: none !important;
+}
+
+.panel.panel-primary .list-group-item b {
+	font-size: 15px;
+	color: #667eea;
+	min-width: 20px;
+	text-align: center;
+}
+
+.panel.panel-primary .list-group-item span {
+	flex: 1;
+	text-decoration: none;
+}
+
+.panel.panel-primary .list-group-item::before {
+	content: '';
+	position: absolute;
+	left: 0;
+	top: 0;
+	bottom: 0;
+	width: 4px;
+	background: #667eea;
+	transform: scaleY(0);
+	transition: transform 0.3s ease;
+}
+
+.panel.panel-primary .list-group-item:hover {
+	background-color: #f8f9ff !important;
+	color: #667eea !important;
+	padding-left: 24px !important;
+}
+
+.panel.panel-primary .list-group-item:hover::before {
+	transform: scaleY(1);
+}
+
+.panel.panel-primary .list-group-item:hover b {
+	color: #667eea;
+	transform: scale(1.1);
+}
+
+.panel.panel-primary .list-group-item:active,
+.panel.panel-primary .list-group-item:focus {
+	box-shadow: none !important;
+	background-color: #f0f4ff !important;
+	text-decoration: none !important;
+	color: #667eea !important;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 768px) {
+	.panel.panel-primary .panel-heading {
+		padding: 15px 18px !important;
+		font-size: 14px !important;
+	}
+
+	.panel.panel-primary .list-group-item {
+		padding: 12px 18px !important;
+		font-size: 13px !important;
+	}
+
+	.panel.panel-primary .list-group-item b {
+		font-size: 14px;
+	}
+}
+</style>
+<div xmlns:th="http://www.thymeleaf.org">
+	<div class="panel panel-primary">
+		<div class="panel-heading">
+			<b class="	glyphicon glyphicon-briefcase"></b> Danh mục
+		</div>
+		<div class="list-group">
+			<th:block th:each="c:${cates}">
+				<a th:href="@{|/product/list?cid=${c.id}|}" class="list-group-item">
+					<b class="	glyphicon glyphicon-gift"></b>
+					<span th:text="${c.name}"></span>
+				</a>
+			</th:block>
+		</div>
+	</div>
+</div>

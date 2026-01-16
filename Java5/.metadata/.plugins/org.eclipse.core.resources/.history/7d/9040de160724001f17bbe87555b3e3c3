@@ -1,0 +1,10 @@
+package com.poly.Helper;
+
+public class MailHelper {
+public String[] parseStringEmailToArray(String emailString) {
+	String[] arrMail=null;
+	if(emailString.length()>0) {
+		emailString=removeSpace(emailString);
+	}
+}
+}

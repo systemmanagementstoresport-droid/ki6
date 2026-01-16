@@ -1,0 +1,8 @@
+<div xmlns:th="http://www.thymeleaf.org">
+    <div class="cart-card">
+        <div class="cart-body">
+            <i class="bi bi-basket cart-icon"></i>
+            <a th:href="@{/cart/view}" class="cart-link">{{cart.count}} items x {{cart.amount | number: 2}}</a>
+        </div>
+    </div>
+</div>
